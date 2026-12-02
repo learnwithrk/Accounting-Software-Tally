@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Program 7: Inventory Reports | Tally Prime Lab</title>
+<meta name="description" content="Stock Summary, MIS report, Stock Item, Stock Group Summary and Stock Transfer Register.">
+<link rel="stylesheet" href="style.css">
+<script src="programs.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body data-program="7">
+<main>
+<h1>Program 7: Inventory Reports</h1>
+<p class="lead">Stock Summary, MIS report, Stock Item, Stock Group Summary and Stock Transfer Register.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">Inventory</span><span class="chip">About 75 min</span></div>
+<noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Set up inventory masters and pass purchase, stock journal, sales, receipt and payment vouchers.</li><li>View the Stock Summary and explain the opening, inwards, outwards and closing columns.</li><li>Use the MIS report (Movement Analysis) and the Stock Item report to study movement.</li><li>View the Stock Group Summary and the Stock Transfer Register.</li></ol></div><h2>Case study</h2><p>Mayura Traders is a dealer in electrical goods. It keeps its stock in two godowns, Main Location and Showroom, and maintains accounts with inventory for the financial year 2025-26. The masters, opening balances and the ten transactions of April 2025 are given below. Create the masters, pass the transactions and study the stock position with the inventory reports.</p><details class="case"><summary>Masters (tap to open)</summary><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Master</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Units of measure</td>
+<td>Nos (Numbers), Mtr (Metres), Box (Box)</td>
+</tr>
+<tr class="even">
+<td>Stock groups</td>
+<td>Fans; Lighting; Wires &amp; Cables</td>
+</tr>
+<tr class="odd">
+<td>Stock categories</td>
+<td>Domestic; Commercial</td>
+</tr>
+<tr class="even">
+<td>Godowns</td>
+<td>Main Location (default); Showroom</td>
+</tr>
+<tr class="odd">
+<td>Ledgers (opening balances)</td>
+<td>Capital A/c ₹1,64,000 Cr; HDFC Bank A/c ₹1,00,000 Dr; Cash nil; Kumar Suppliers; Anand Stores; Purchases; Sales</td>
+</tr>
+</tbody>
+</table>
+</details><details class="case"><summary>Stock items with opening balances (tap to open)</summary><table style="width:100%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th>Under (group)</th>
+<th>Category</th>
+<th>Unit</th>
+<th style="text-align: right;">Opening qty</th>
+<th style="text-align: right;">Rate (₹)</th>
+<th style="text-align: right;">Value (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ceiling Fan</td>
+<td>Fans</td>
+<td>Domestic</td>
+<td>Nos</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">30,000</td>
+</tr>
+<tr class="even">
+<td>Table Fan</td>
+<td>Fans</td>
+<td>Domestic</td>
+<td>Nos</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">10,000</td>
+</tr>
+<tr class="odd">
+<td>LED Bulb</td>
+<td>Lighting</td>
+<td>Domestic</td>
+<td>Nos</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">8,000</td>
+</tr>
+<tr class="even">
+<td>Tube Light</td>
+<td>Lighting</td>
+<td>Commercial</td>
+<td>Nos</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">6,000</td>
+</tr>
+<tr class="odd">
+<td>Copper Wire</td>
+<td>Wires &amp; Cables</td>
+<td>Commercial</td>
+<td>Mtr</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10,000</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>64,000</strong></td>
+</tr>
+</tbody>
+</table>
+</details><details class="case"><summary>Transactions of April 2025 (tap to open)</summary><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>05-Apr-2025</td>
+<td>Purchase</td>
+<td>From Kumar Suppliers on credit: Ceiling Fan 10 Nos @ ₹1,500; Table Fan 10 Nos @ ₹1,000 (₹25,000). Received in Main Location.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>06-Apr-2025</td>
+<td>Purchase</td>
+<td>From Kumar Suppliers on credit: LED Bulb 200 Nos @ ₹80; Tube Light 100 Nos @ ₹120 (₹28,000). Received in Main Location.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>08-Apr-2025</td>
+<td>Purchase</td>
+<td>From Kumar Suppliers on credit: Copper Wire 300 Mtr @ ₹50 (₹15,000). Received in Main Location.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>10-Apr-2025</td>
+<td>Stock Journal</td>
+<td>Transferred from Main Location to Showroom: Ceiling Fan 15 Nos, Table Fan 8 Nos, LED Bulb 100 Nos.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>12-Apr-2025</td>
+<td>Sales</td>
+<td>To Anand Stores on credit, from Showroom: Ceiling Fan 12 Nos @ ₹1,900; Table Fan 6 Nos @ ₹1,300 (₹30,600).</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>15-Apr-2025</td>
+<td>Sales</td>
+<td>Cash sales: LED Bulb 80 Nos @ ₹110 from Showroom; Tube Light 40 Nos @ ₹160 from Main Location (₹15,200).</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>18-Apr-2025</td>
+<td>Sales</td>
+<td>To Anand Stores on credit, from Main Location: Copper Wire 150 Mtr @ ₹70 (₹10,500).</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>20-Apr-2025</td>
+<td>Receipt</td>
+<td>Received ₹30,000 from Anand Stores by cheque into the bank.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>22-Apr-2025</td>
+<td>Payment</td>
+<td>Paid ₹40,000 to Kumar Suppliers through the bank.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>25-Apr-2025</td>
+<td>Stock Journal</td>
+<td>Transferred from Main Location to Showroom: Tube Light 30 Nos.</td>
+</tr>
+</tbody>
+</table>
+</details><h2>Concepts in brief</h2><ul><li><strong>Stock Summary</strong> shows opening, inwards, outwards and closing quantity and value of every item.</li><li><strong>MIS report</strong> (Movement Analysis) shows how stock moved month by month and which items sell fastest.</li><li><strong>Stock Item report</strong> lists every voucher of one item with its running balance.</li><li><strong>Stock Group Summary</strong> totals the stock by group.</li><li><strong>Stock Transfer Register</strong> lists the Stock Journal vouchers that move stock between godowns.</li></ul><div class="warning"><strong>Rule.</strong> Each transaction is passed only through its own voucher: Purchase, Stock Journal, Sales, Receipt or Payment. Stock is valued at average cost (the default). Inter-godown transfers are valued at the same cost.</div><h2>Steps</h2><section class="step" id="p7-s1"><details open><summary data-title="Create the company with inventory"><span class="num"><span>1</span></span><span>Create the company with inventory</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and create a new company.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>Mayura Traders (Inventory Reports)</td>
+</tr>
+<tr class="even">
+<td><strong>Financial year beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="odd">
+<td><strong>Books beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="even">
+<td><strong>Maintain</strong></td>
+<td>Accounts with Inventory</td>
+</tr>
+<tr class="odd">
+<td><strong>Base currency symbol</strong></td>
+<td>₹</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Press <code>Ctrl + A</code> to accept. Refer to Program 1 for the other fields.</li>
+<li>Press <code>F11</code> (<strong>Features</strong>) -&gt; <strong>Inventory Features</strong> and set these to <strong>Yes</strong>: maintain inventory / integrate accounts with inventory, maintain stock categories, and use multiple godowns (locations).</li>
+<li>Press <code>Ctrl + A</code> to save, then press <code>F2</code> and set the period 01-04-2025 to 31-03-2026.</li>
+</ol>
+<div class="note">
+<p>The names of these options differ slightly between Tally releases. If stock categories or godowns are missing from the menus later, come back to this screen.</p>
+</div>
+<div class="see"><strong>You should see:</strong> <strong>Mayura Traders (Inventory Reports)</strong> open, with Stock Items, Stock Groups and Godowns available in the Chart of Inventory.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s2"><details open><summary data-title="Create the units, stock groups, stock categories and godown"><span class="num"><span>2</span></span><span>Create the units, stock groups, stock categories and godown</span></summary>
+<div class="stepbody"><p>Create these masters.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Master</th>
+<th>Navigation</th>
+<th>Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Units</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Unit</strong></td>
+<td>Nos (Numbers), Mtr (Metres), Box (Box), all simple</td>
+</tr>
+<tr class="even">
+<td><strong>Stock groups</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Chart of Inventory</strong> -&gt; <strong>Stock Groups</strong> -&gt; <code>Alt + H</code> -&gt; <strong>Multi Create</strong></td>
+<td>Fans; Lighting; Wires &amp; Cables (under Primary)</td>
+</tr>
+<tr class="odd">
+<td><strong>Stock categories</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Chart of Inventory</strong> -&gt; <strong>Stock Categories</strong> -&gt; <code>Alt + H</code> -&gt; <strong>Multi Create</strong></td>
+<td>Domestic; Commercial (under Primary)</td>
+</tr>
+<tr class="even">
+<td><strong>Godown</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Godown</strong></td>
+<td>Showroom (under Primary); Main Location already exists</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the units, groups, categories and the Showroom godown created.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s3"><details open><summary data-title="Create the accounting ledgers"><span class="num"><span>3</span></span><span>Create the accounting ledgers</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>. Create each ledger and press <code>Ctrl + A</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Extra settings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital A/c</td>
+<td>Capital Account</td>
+<td>Opening balance 1,64,000 Cr</td>
+</tr>
+<tr class="even">
+<td>HDFC Bank A/c</td>
+<td>Bank Accounts</td>
+<td>Opening balance 1,00,000 Dr</td>
+</tr>
+<tr class="odd">
+<td>Cash</td>
+<td>Cash-in-Hand</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Kumar Suppliers</td>
+<td>Sundry Creditors</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Anand Stores</td>
+<td>Sundry Debtors</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Purchases</td>
+<td>Purchase Accounts</td>
+<td>Inventory values are affected = Yes</td>
+</tr>
+<tr class="odd">
+<td>Sales</td>
+<td>Sales Accounts</td>
+<td>Inventory values are affected = Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>The opening stock of ₹64,000 comes from the stock items. Together with the bank balance (₹1,00,000) it equals the capital (₹1,64,000), so the opening balances agree.</p>
+</div>
+<div class="see"><strong>You should see:</strong> seven ledgers created.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s4"><details open><summary data-title="Create the stock items with opening balances"><span class="num"><span>4</span></span><span>Create the stock items with opening balances</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Stock Item</strong>. Create each item below, then press <code>Ctrl + A</code>.</p>
+<p>For <strong>Ceiling Fan</strong>: <strong>Name</strong> = Ceiling Fan, <strong>Under</strong> = Fans, <strong>Category</strong> = Domestic, <strong>Units</strong> = Nos. In <strong>Opening Balance</strong> enter the <strong>Quantity</strong> 20, <strong>Rate</strong> 1,500 and <strong>Godown</strong> = Main Location. The value 30,000 is calculated.</p>
+<p>Repeat for the other items using this table:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th>Under (group)</th>
+<th>Category</th>
+<th>Unit</th>
+<th style="text-align: right;">Opening qty</th>
+<th style="text-align: right;">Rate (₹)</th>
+<th style="text-align: right;">Value (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ceiling Fan</td>
+<td>Fans</td>
+<td>Domestic</td>
+<td>Nos</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">30,000</td>
+</tr>
+<tr class="even">
+<td>Table Fan</td>
+<td>Fans</td>
+<td>Domestic</td>
+<td>Nos</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">10,000</td>
+</tr>
+<tr class="odd">
+<td>LED Bulb</td>
+<td>Lighting</td>
+<td>Domestic</td>
+<td>Nos</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">8,000</td>
+</tr>
+<tr class="even">
+<td>Tube Light</td>
+<td>Lighting</td>
+<td>Commercial</td>
+<td>Nos</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">6,000</td>
+</tr>
+<tr class="odd">
+<td>Copper Wire</td>
+<td>Wires &amp; Cables</td>
+<td>Commercial</td>
+<td>Mtr</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10,000</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>64,000</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="warning">
+<p><strong>LED Bulb.</strong> Set <strong>Units</strong> = Nos, <strong>Alternate units</strong> = Box and the conversion <strong>1 Box = 10 Nos</strong>.</p>
+</div>
+<div class="see"><strong>You should see:</strong> five stock items with a total opening stock value of <strong>₹64,000</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s5"><details open><summary data-title="Pass the Purchase vouchers (transactions 1 to 3)"><span class="num"><span>5</span></span><span>Pass the Purchase vouchers (transactions 1 to 3)</span></summary>
+<div class="stepbody"><p>For each purchase press <code>F9</code> (<strong>Purchase</strong>), use <strong>Item Invoice</strong> mode, set the date and enter:</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Party A/c name</th>
+<th>Item</th>
+<th>Location</th>
+<th style="text-align: right;">Qty</th>
+<th style="text-align: right;">Rate (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>05-04-2025</td>
+<td>Kumar Suppliers</td>
+<td>Ceiling Fan</td>
+<td>Main Location</td>
+<td style="text-align: right;">10 Nos</td>
+<td style="text-align: right;">1,500</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>Table Fan</td>
+<td>Main Location</td>
+<td style="text-align: right;">10 Nos</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="odd">
+<td>06-04-2025</td>
+<td>Kumar Suppliers</td>
+<td>LED Bulb</td>
+<td>Main Location</td>
+<td style="text-align: right;">200 Nos</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>Tube Light</td>
+<td>Main Location</td>
+<td style="text-align: right;">100 Nos</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td>08-04-2025</td>
+<td>Kumar Suppliers</td>
+<td>Copper Wire</td>
+<td>Main Location</td>
+<td style="text-align: right;">300 Mtr</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Purchase ledger:</strong> Purchases. Accept each voucher with <code>Ctrl + A</code>.</li>
+<li><strong>Totals:</strong> ₹25,000, ₹28,000 and ₹15,000.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Kumar Suppliers owing <strong>₹68,000</strong> in total.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s6"><details open><summary data-title="Pass the Stock Journal vouchers (transactions 4 and 10)"><span class="num"><span>6</span></span><span>Pass the Stock Journal vouchers (transactions 4 and 10)</span></summary>
+<div class="stepbody"><p>Press <code>Alt + G</code> (<strong>Go To</strong>) -&gt; <strong>Create Voucher</strong> and press <code>Alt + F7</code> (<strong>Stock Journal</strong>).</p>
+<p><strong>10-04-2025</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Godown</th>
+<th>Item</th>
+<th style="text-align: right;">Qty</th>
+<th style="text-align: right;">Rate (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source (Consumption)</td>
+<td>Main Location</td>
+<td>Ceiling Fan</td>
+<td style="text-align: right;">15 Nos</td>
+<td style="text-align: right;">1,500</td>
+</tr>
+<tr class="even">
+<td>Source (Consumption)</td>
+<td>Main Location</td>
+<td>Table Fan</td>
+<td style="text-align: right;">8 Nos</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="odd">
+<td>Source (Consumption)</td>
+<td>Main Location</td>
+<td>LED Bulb</td>
+<td style="text-align: right;">100 Nos</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td>Destination (Production)</td>
+<td>Showroom</td>
+<td>Ceiling Fan</td>
+<td style="text-align: right;">15 Nos</td>
+<td style="text-align: right;">1,500</td>
+</tr>
+<tr class="odd">
+<td>Destination (Production)</td>
+<td>Showroom</td>
+<td>Table Fan</td>
+<td style="text-align: right;">8 Nos</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="even">
+<td>Destination (Production)</td>
+<td>Showroom</td>
+<td>LED Bulb</td>
+<td style="text-align: right;">100 Nos</td>
+<td style="text-align: right;">80</td>
+</tr>
+</tbody>
+</table>
+<p><strong>25-04-2025</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Godown</th>
+<th>Item</th>
+<th style="text-align: right;">Qty</th>
+<th style="text-align: right;">Rate (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source (Consumption)</td>
+<td>Main Location</td>
+<td>Tube Light</td>
+<td style="text-align: right;">30 Nos</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="even">
+<td>Destination (Production)</td>
+<td>Showroom</td>
+<td>Tube Light</td>
+<td style="text-align: right;">30 Nos</td>
+<td style="text-align: right;">120</td>
+</tr>
+</tbody>
+</table>
+<p>Accept each voucher with <code>Ctrl + A</code>.</p>
+<div class="note">
+<p>A Stock Journal only moves stock between godowns. The total quantity and value of each item stay the same.</p>
+</div>
+<div class="see"><strong>You should see:</strong> Showroom stock of Ceiling Fan 15, Table Fan 8, LED Bulb 100 and Tube Light 30 after both vouchers.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s7"><details open><summary data-title="Pass the Sales vouchers (transactions 5 to 7)"><span class="num"><span>7</span></span><span>Pass the Sales vouchers (transactions 5 to 7)</span></summary>
+<div class="stepbody"><p>For each sale press <code>F8</code> (<strong>Sales</strong>), use <strong>Item Invoice</strong> mode, set the date and enter:</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Party A/c name</th>
+<th>Item</th>
+<th>Location</th>
+<th style="text-align: right;">Qty</th>
+<th style="text-align: right;">Rate (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12-04-2025</td>
+<td>Anand Stores</td>
+<td>Ceiling Fan</td>
+<td>Showroom</td>
+<td style="text-align: right;">12 Nos</td>
+<td style="text-align: right;">1,900</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>Table Fan</td>
+<td>Showroom</td>
+<td style="text-align: right;">6 Nos</td>
+<td style="text-align: right;">1,300</td>
+</tr>
+<tr class="odd">
+<td>15-04-2025</td>
+<td>Cash</td>
+<td>LED Bulb</td>
+<td>Showroom</td>
+<td style="text-align: right;">80 Nos</td>
+<td style="text-align: right;">110</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>Tube Light</td>
+<td>Main Location</td>
+<td style="text-align: right;">40 Nos</td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr class="odd">
+<td>18-04-2025</td>
+<td>Anand Stores</td>
+<td>Copper Wire</td>
+<td>Main Location</td>
+<td style="text-align: right;">150 Mtr</td>
+<td style="text-align: right;">70</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sales ledger:</strong> Sales. Accept each voucher with <code>Ctrl + A</code>.</li>
+<li><strong>Totals:</strong> ₹30,600, ₹15,200 and ₹10,500.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Anand Stores owing <strong>₹41,100</strong> and cash of <strong>₹15,200</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s7" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s8"><details open><summary data-title="Pass the Receipt and Payment vouchers (transactions 8 and 9)"><span class="num"><span>8</span></span><span>Pass the Receipt and Payment vouchers (transactions 8 and 9)</span></summary>
+<div class="stepbody"><p><strong>Receipt voucher</strong></p>
+<ul>
+<li>Press <code>F6</code>, date 20-04-2025. <strong>Account:</strong> HDFC Bank A/c. <strong>Particulars:</strong> Anand Stores, <strong>30,000</strong>.</li>
+</ul>
+<p><strong>Payment voucher</strong></p>
+<ul>
+<li>Press <code>F5</code>, date 22-04-2025. <strong>Account:</strong> HDFC Bank A/c. <strong>Particulars:</strong> Kumar Suppliers, <strong>40,000</strong>.</li>
+</ul>
+<p>Accept each voucher with <code>Ctrl + A</code>.</p>
+<div class="see"><strong>You should see:</strong> Anand Stores at <strong>₹11,100 Dr</strong>, Kumar Suppliers at <strong>₹28,000 Cr</strong> and the bank at <strong>₹90,000</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s8" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s9"><details open><summary data-title="Display the Stock Summary"><span class="num"><span>9</span></span><span>Display the Stock Summary</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>Stock Summary</strong> and press <code>Enter</code>. Alternatively use <strong>Gateway of Tally -&gt; Display More Reports -&gt; Inventory Books -&gt; Stock Summary</strong>.</li>
+<li>Press <code>F2</code> and set the period 01-04-2025 to 31-03-2026.</li>
+<li>Press <code>F12</code> (<strong>Configure</strong>) to show opening, inwards, outwards and closing columns.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th style="text-align: right;">Opening</th>
+<th style="text-align: right;">Inwards</th>
+<th style="text-align: right;">Outwards</th>
+<th style="text-align: right;">Closing</th>
+<th style="text-align: right;">Rate (₹)</th>
+<th style="text-align: right;">Value (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ceiling Fan</td>
+<td style="text-align: right;">20 Nos</td>
+<td style="text-align: right;">10 Nos</td>
+<td style="text-align: right;">12 Nos</td>
+<td style="text-align: right;">18 Nos</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">27,000</td>
+</tr>
+<tr class="even">
+<td>Table Fan</td>
+<td style="text-align: right;">10 Nos</td>
+<td style="text-align: right;">10 Nos</td>
+<td style="text-align: right;">6 Nos</td>
+<td style="text-align: right;">14 Nos</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">14,000</td>
+</tr>
+<tr class="odd">
+<td>LED Bulb</td>
+<td style="text-align: right;">100 Nos</td>
+<td style="text-align: right;">200 Nos</td>
+<td style="text-align: right;">80 Nos</td>
+<td style="text-align: right;">220 Nos</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">17,600</td>
+</tr>
+<tr class="even">
+<td>Tube Light</td>
+<td style="text-align: right;">50 Nos</td>
+<td style="text-align: right;">100 Nos</td>
+<td style="text-align: right;">40 Nos</td>
+<td style="text-align: right;">110 Nos</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">13,200</td>
+</tr>
+<tr class="odd">
+<td>Copper Wire</td>
+<td style="text-align: right;">200 Mtr</td>
+<td style="text-align: right;">300 Mtr</td>
+<td style="text-align: right;">150 Mtr</td>
+<td style="text-align: right;">350 Mtr</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">17,500</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>89,300</strong></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>Stock is valued at average cost (the default). Inter-godown transfers are valued at the same cost. The two Stock Journals do not appear in the inwards or outwards columns of the company-wide summary, because they only move stock between godowns.</p>
+</div>
+<div class="see"><strong>You should see:</strong> a closing stock value of <strong>₹89,300</strong>. The Balance Sheet also shows stock-in-hand of ₹89,300.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s9" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s10"><details open><summary data-title="MIS report: Movement Analysis"><span class="num"><span>10</span></span><span>MIS report: Movement Analysis</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>Movement Analysis</strong> and press <code>Enter</code>. Alternatively use <strong>Gateway of Tally -&gt; Display More Reports -&gt; Inventory Books -&gt; Movement Analysis</strong>.</li>
+<li>Select the stock item (or stock group) and press <code>F2</code> to set the period 01-04-2025 to 31-03-2026.</li>
+<li>Press <code>Enter</code> on <strong>Apr 2025</strong> to see the vouchers.</li>
+</ol>
+<p><strong>Movement in April 2025 (all other months are nil)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th style="text-align: right;">In (purchases)</th>
+<th style="text-align: right;">Out (sales)</th>
+<th style="text-align: right;">Closing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ceiling Fan</td>
+<td style="text-align: right;">10 Nos</td>
+<td style="text-align: right;">12 Nos</td>
+<td style="text-align: right;">18 Nos</td>
+</tr>
+<tr class="even">
+<td>Table Fan</td>
+<td style="text-align: right;">10 Nos</td>
+<td style="text-align: right;">6 Nos</td>
+<td style="text-align: right;">14 Nos</td>
+</tr>
+<tr class="odd">
+<td>LED Bulb</td>
+<td style="text-align: right;">200 Nos</td>
+<td style="text-align: right;">80 Nos</td>
+<td style="text-align: right;">220 Nos</td>
+</tr>
+<tr class="even">
+<td>Tube Light</td>
+<td style="text-align: right;">100 Nos</td>
+<td style="text-align: right;">40 Nos</td>
+<td style="text-align: right;">110 Nos</td>
+</tr>
+<tr class="odd">
+<td>Copper Wire</td>
+<td style="text-align: right;">300 Mtr</td>
+<td style="text-align: right;">150 Mtr</td>
+<td style="text-align: right;">350 Mtr</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sales and gross profit by item (to interpret the movement)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th style="text-align: right;">Sales (₹)</th>
+<th style="text-align: right;">Cost (₹)</th>
+<th style="text-align: right;">Gross profit (₹)</th>
+<th style="text-align: right;">Profit %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ceiling Fan</td>
+<td style="text-align: right;">22,800</td>
+<td style="text-align: right;">18,000</td>
+<td style="text-align: right;">4,800</td>
+<td style="text-align: right;">21.05</td>
+</tr>
+<tr class="even">
+<td>Table Fan</td>
+<td style="text-align: right;">7,800</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">1,800</td>
+<td style="text-align: right;">23.08</td>
+</tr>
+<tr class="odd">
+<td>LED Bulb</td>
+<td style="text-align: right;">8,800</td>
+<td style="text-align: right;">6,400</td>
+<td style="text-align: right;">2,400</td>
+<td style="text-align: right;">27.27</td>
+</tr>
+<tr class="even">
+<td>Tube Light</td>
+<td style="text-align: right;">6,400</td>
+<td style="text-align: right;">4,800</td>
+<td style="text-align: right;">1,600</td>
+<td style="text-align: right;">25.00</td>
+</tr>
+<tr class="odd">
+<td>Copper Wire</td>
+<td style="text-align: right;">10,500</td>
+<td style="text-align: right;">7,500</td>
+<td style="text-align: right;">3,000</td>
+<td style="text-align: right;">28.57</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>56,300</strong></td>
+<td style="text-align: right;"><strong>42,700</strong></td>
+<td style="text-align: right;"><strong>13,600</strong></td>
+<td style="text-align: right;"><strong>24.16</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>To see profit in the Stock Summary press <code>F12</code> (<strong>Configure</strong>) and enable <strong>Show Consumption and Gross Profit</strong>. The menu path for Movement Analysis can differ between releases; <code>Alt + G</code> works in all of them.</p>
+</div>
+<div class="see"><strong>You should see:</strong> LED Bulb has the highest quantity sold among the items counted in Nos, and the total gross profit is <strong>₹13,600</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s10" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s11"><details open><summary data-title="Display the Stock Item report"><span class="num"><span>11</span></span><span>Display the Stock Item report</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>Stock Item</strong> (or open <strong>Inventory Books -&gt; Stock Item</strong>) and select <strong>Ceiling Fan</strong>.</li>
+<li>Press <code>F2</code> and set the period 01-04-2025 to 31-03-2026. Press <code>Ctrl + H</code> and choose <strong>Monthly Summary</strong> if you want the month view.</li>
+<li>Press <code>Enter</code> on a line to open the voucher.</li>
+</ol>
+<p><strong>Ceiling Fan, voucher-wise</strong></p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Voucher</th>
+<th>Particulars</th>
+<th style="text-align: right;">Qty</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01-04-2025</td>
+<td>Opening</td>
+<td>Main Location</td>
+<td style="text-align: right;">20 Nos</td>
+</tr>
+<tr class="even">
+<td>05-04-2025</td>
+<td>Purchase</td>
+<td>Kumar Suppliers</td>
+<td style="text-align: right;">+ 10 Nos</td>
+</tr>
+<tr class="odd">
+<td>10-04-2025</td>
+<td>Stock Journal</td>
+<td>Main Location to Showroom</td>
+<td style="text-align: right;">15 Nos (transfer)</td>
+</tr>
+<tr class="even">
+<td>12-04-2025</td>
+<td>Sales</td>
+<td>Anand Stores (Showroom)</td>
+<td style="text-align: right;">- 12 Nos</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Closing</strong></td>
+<td><strong>18 Nos, ₹27,000</strong></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Closing stock by godown:</strong> Main Location 15 Nos; Showroom 3 Nos.</p>
+<div class="see"><strong>You should see:</strong> a closing balance of <strong>18 Nos (₹27,000)</strong> for Ceiling Fan.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s11" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s12"><details open><summary data-title="Display the Stock Group Summary"><span class="num"><span>12</span></span><span>Display the Stock Group Summary</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>Stock Group Summary</strong> and press <code>Enter</code>. Alternatively use <strong>Gateway of Tally -&gt; Display More Reports -&gt; Inventory Books -&gt; Stock Group Summary</strong>.</li>
+<li>Select <strong>Primary</strong> to see all groups, and set the period 01-04-2025 to 31-03-2026.</li>
+<li>Press <code>Enter</code> on a group to list its items.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Stock group</th>
+<th style="text-align: right;">Opening</th>
+<th style="text-align: right;">Inwards</th>
+<th style="text-align: right;">Outwards</th>
+<th style="text-align: right;">Closing</th>
+<th style="text-align: right;">Value (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fans</td>
+<td style="text-align: right;">30 Nos</td>
+<td style="text-align: right;">20 Nos</td>
+<td style="text-align: right;">18 Nos</td>
+<td style="text-align: right;">32 Nos</td>
+<td style="text-align: right;">41,000</td>
+</tr>
+<tr class="even">
+<td>Lighting</td>
+<td style="text-align: right;">150 Nos</td>
+<td style="text-align: right;">300 Nos</td>
+<td style="text-align: right;">120 Nos</td>
+<td style="text-align: right;">330 Nos</td>
+<td style="text-align: right;">30,800</td>
+</tr>
+<tr class="odd">
+<td>Wires &amp; Cables</td>
+<td style="text-align: right;">200 Mtr</td>
+<td style="text-align: right;">300 Mtr</td>
+<td style="text-align: right;">150 Mtr</td>
+<td style="text-align: right;">350 Mtr</td>
+<td style="text-align: right;">17,500</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>89,300</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the three groups totalling <strong>₹89,300</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s12" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p7-s13"><details open><summary data-title="Display the Stock Transfer Register"><span class="num"><span>13</span></span><span>Display the Stock Transfer Register</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>Stock Journal Register</strong> (in some releases <strong>Stock Transfers</strong>) and press <code>Enter</code>. Alternatively use <strong>Gateway of Tally -&gt; Display More Reports -&gt; Inventory Books -&gt; Stock Transfers</strong>.</li>
+<li>Set the period 01-04-2025 to 31-03-2026 and press <code>Enter</code> on <strong>Apr 2025</strong> to list the Stock Journals.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Voucher</th>
+<th>From</th>
+<th>To</th>
+<th>Item</th>
+<th style="text-align: right;">Qty</th>
+<th style="text-align: right;">Value (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10-04-2025</td>
+<td>Stock Journal</td>
+<td>Main Location</td>
+<td>Showroom</td>
+<td>Ceiling Fan</td>
+<td style="text-align: right;">15 Nos</td>
+<td style="text-align: right;">22,500</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>Main Location</td>
+<td>Showroom</td>
+<td>Table Fan</td>
+<td style="text-align: right;">8 Nos</td>
+<td style="text-align: right;">8,000</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>Main Location</td>
+<td>Showroom</td>
+<td>LED Bulb</td>
+<td style="text-align: right;">100 Nos</td>
+<td style="text-align: right;">8,000</td>
+</tr>
+<tr class="even">
+<td>25-04-2025</td>
+<td>Stock Journal</td>
+<td>Main Location</td>
+<td>Showroom</td>
+<td>Tube Light</td>
+<td style="text-align: right;">30 Nos</td>
+<td style="text-align: right;">3,600</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total transferred</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>42,100</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stock by godown after the transfers and sales</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th style="text-align: right;">Main Location</th>
+<th style="text-align: right;">Showroom</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ceiling Fan</td>
+<td style="text-align: right;">15 Nos</td>
+<td style="text-align: right;">3 Nos</td>
+</tr>
+<tr class="even">
+<td>Table Fan</td>
+<td style="text-align: right;">12 Nos</td>
+<td style="text-align: right;">2 Nos</td>
+</tr>
+<tr class="odd">
+<td>LED Bulb</td>
+<td style="text-align: right;">200 Nos</td>
+<td style="text-align: right;">20 Nos</td>
+</tr>
+<tr class="even">
+<td>Tube Light</td>
+<td style="text-align: right;">80 Nos</td>
+<td style="text-align: right;">30 Nos</td>
+</tr>
+<tr class="odd">
+<td>Copper Wire</td>
+<td style="text-align: right;">350 Mtr</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> two Stock Journal vouchers with a total transfer value of <strong>₹42,100</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p7-s13" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 7.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p7-c-0" id="p7-c-0"><label for="p7-c-0">Units, stock groups, stock categories and the Showroom godown are created.
+</label></li><li><input type="checkbox" data-key="p7-c-1" id="p7-c-1"><label for="p7-c-1">Five stock items are created with opening balances totalling ₹64,000.
+</label></li><li><input type="checkbox" data-key="p7-c-2" id="p7-c-2"><label for="p7-c-2">The ten transactions are passed, each through its own voucher type.
+</label></li><li><input type="checkbox" data-key="p7-c-3" id="p7-c-3"><label for="p7-c-3">Stock Summary closing value is ₹89,300.
+</label></li><li><input type="checkbox" data-key="p7-c-4" id="p7-c-4"><label for="p7-c-4">Movement Analysis and gross profit (₹13,600) are viewed.
+</label></li><li><input type="checkbox" data-key="p7-c-5" id="p7-c-5"><label for="p7-c-5">The Stock Item report of Ceiling Fan closes at 18 Nos (₹27,000).
+</label></li><li><input type="checkbox" data-key="p7-c-6" id="p7-c-6"><label for="p7-c-6">Stock Group Summary shows Fans ₹41,000, Lighting ₹30,800 and Wires &amp; Cables ₹17,500.
+</label></li><li><input type="checkbox" data-key="p7-c-7" id="p7-c-7"><label for="p7-c-7">The Stock Transfer Register shows two vouchers totalling ₹42,100.
+</label></li></ul></div>
+<p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
+<nav class="pager" id="pager" aria-label="Previous and next program"></nav>
+</main>
+<footer>Tally Prime practical manual</footer>
+</body>
+</html>
