@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Program 9: Calculation of Interest | Tally Prime Lab</title>
+<meta name="description" content="Interest receivable and payable: groups, ledgers, calculation and journal entries.">
+<link rel="stylesheet" href="style.css">
+<script src="programs.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body data-program="9">
+<main>
+<h1>Program 9: Calculation of Interest</h1>
+<p class="lead">Interest receivable and payable: groups, ledgers, calculation and journal entries.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">Accounting</span><span class="chip">About 60 min</span></div>
+<noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Enable and set up interest calculation for customers and suppliers.</li><li>Create groups and ledgers for interest receivable and interest payable.</li><li>Calculate interest on overdue bills and view it in Tally.</li><li>Book the interest through Journal vouchers.</li></ol></div><h2>Case study</h2><p>Mayura Garments sells shirts to Fashion House on 15 days credit and buys fabric from Textile Hub on 30 days credit. Both parties settle part of their bills late. Interest of 18% a year is charged to Fashion House on overdue amounts, and Textile Hub charges 12% a year. The opening bank balance on 1 April 2025 is ₹2,00,000. Pass the transactions and calculate the interest. The numbering follows the full list of transactions of the case study.</p><details class="case"><summary>Transactions (tap to open)</summary><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>08-Apr-2025</td>
+<td>Purchase</td>
+<td>Invoice TH/101 from Textile Hub ₹70,500, credit period 30 days.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>20-Apr-2025</td>
+<td>Sales</td>
+<td>Invoice to Fashion House ₹78,400, credit period 15 days.</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>22-Apr-2025</td>
+<td>Payment</td>
+<td>Paid ₹40,000 to Textile Hub.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>25-Apr-2025</td>
+<td>Receipt</td>
+<td>Received ₹50,000 from Fashion House.</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>04-Jun-2025</td>
+<td>Receipt</td>
+<td>Received the balance ₹28,400 from Fashion House.</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>07-Jun-2025</td>
+<td>Payment</td>
+<td>Paid the balance ₹30,500 to Textile Hub.</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>30-Jun-2025</td>
+<td>Journal</td>
+<td>Interest receivable from Fashion House at 18% p.a. on the overdue amount.</td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td>30-Jun-2025</td>
+<td>Journal</td>
+<td>Interest payable to Textile Hub at 12% p.a. on the overdue amount.</td>
+</tr>
+</tbody>
+</table>
+</details><h2>Concepts in brief</h2><ul><li><strong>Interest receivable</strong> is interest earned from customers for late payment; it is an income.</li><li><strong>Interest payable</strong> is interest owed to suppliers for late payment; it is an expense.</li><li>Interest is worked out on the <strong>overdue</strong> amount from the due date to the date of settlement. In this case a period of 30 days counts as one month.</li></ul><div class="warning"><strong>Rule.</strong> Purchases and sales are passed through Purchase and Sales vouchers, payments and receipts through Payment and Receipt vouchers, and only the interest is passed through Journal vouchers.</div><h2>Steps</h2><section class="step" id="p9-s1"><details open><summary data-title="Create the company and enable interest calculation"><span class="num"><span>1</span></span><span>Create the company and enable interest calculation</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and create a company.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>Mayura Garments (Interest)</td>
+</tr>
+<tr class="even">
+<td><strong>Financial year beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="odd">
+<td><strong>Books beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="even">
+<td><strong>Maintain</strong></td>
+<td>Accounts Only</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Press <code>F11</code> (<strong>Features</strong>) -&gt; <strong>Accounting Features</strong> and set <strong>Enable interest calculation</strong> to <strong>Yes</strong>. Press <code>Ctrl + A</code>.</li>
+<li>Press <code>F2</code> and set the period 01-04-2025 to 30-06-2025.</li>
+</ol>
+<div class="see"><strong>You should see:</strong> interest calculation enabled in the company.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p9-s2"><details open><summary data-title="Create the groups for interest"><span class="num"><span>2</span></span><span>Create the groups for interest</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Group</strong>. Create both groups and press <code>Ctrl + A</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Under</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Interest Receivable</td>
+<td>Indirect Incomes</td>
+</tr>
+<tr class="even">
+<td>Interest Payable</td>
+<td>Indirect Expenses</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the two groups under their parent groups.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p9-s3"><details open><summary data-title="Create the ledgers and set the interest parameters"><span class="num"><span>3</span></span><span>Create the ledgers and set the interest parameters</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Extra settings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital A/c</td>
+<td>Capital Account</td>
+<td>Opening balance 2,00,000 Cr</td>
+</tr>
+<tr class="even">
+<td>HDFC Bank A/c</td>
+<td>Bank Accounts</td>
+<td>Opening balance 2,00,000 Dr</td>
+</tr>
+<tr class="odd">
+<td>Purchases</td>
+<td>Purchase Accounts</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Sales</td>
+<td>Sales Accounts</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Interest from Customers</td>
+<td>Interest Receivable</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Interest to Suppliers</td>
+<td>Interest Payable</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td><strong>Fashion House</strong></td>
+<td>Sundry Debtors</td>
+<td>Bill-by-bill = Yes; default credit period <strong>15 days</strong>; interest calculation = Yes</td>
+</tr>
+<tr class="even">
+<td><strong>Textile Hub</strong></td>
+<td>Sundry Creditors</td>
+<td>Bill-by-bill = Yes; default credit period <strong>30 days</strong>; interest calculation = Yes</td>
+</tr>
+</tbody>
+</table>
+<p>In the <strong>interest parameters</strong> of each party ledger enter:</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 25%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th style="text-align: right;">Rate</th>
+<th>Style</th>
+<th>Balances</th>
+<th>Applied on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fashion House</td>
+<td style="text-align: right;">18%</td>
+<td>30-day month</td>
+<td>Debit balances</td>
+<td>Past due date (overdue bills)</td>
+</tr>
+<tr class="even">
+<td>Textile Hub</td>
+<td style="text-align: right;">12%</td>
+<td>30-day month</td>
+<td>Credit balances</td>
+<td>Past due date (overdue bills)</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>The names of the interest fields can differ slightly between releases. The aim is simple interest on the <strong>overdue</strong> amount of each bill, counting a 30-day period as one month.</p>
+</div>
+<div class="see"><strong>You should see:</strong> both party ledgers with interest calculation active.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p9-s4"><details open><summary data-title="Pass the invoices"><span class="num"><span>4</span></span><span>Pass the invoices</span></summary>
+<div class="stepbody"><p><strong>Purchase voucher (transaction 4)</strong></p>
+<ul>
+<li>Press <code>F9</code>, date 08-04-2025, <strong>Accounting Invoice</strong> mode. <strong>Supplier invoice no.</strong> <code>TH/101</code>.</li>
+<li><strong>Party A/c name:</strong> Textile Hub. <strong>Bill allocation:</strong> New Ref <code>TH/101</code>, ₹70,500, credit period 30 days (due 08-05-2025).</li>
+<li><strong>Ledger:</strong> Purchases, <strong>70,500</strong>.</li>
+</ul>
+<p><strong>Sales voucher (transaction 12)</strong></p>
+<ul>
+<li>Press <code>F8</code>, date 20-04-2025, <strong>Accounting Invoice</strong> mode.</li>
+<li><strong>Party A/c name:</strong> Fashion House. <strong>Bill allocation:</strong> New Ref (the invoice number), ₹78,400, credit period 15 days (due 05-05-2025).</li>
+<li><strong>Ledger:</strong> Sales, <strong>78,400</strong>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Textile Hub ₹70,500 Cr and Fashion House ₹78,400 Dr.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p9-s5"><details open><summary data-title="Pass the payments and receipts"><span class="num"><span>5</span></span><span>Pass the payments and receipts</span></summary>
+<div class="stepbody"><p>Use <strong>Agst Ref</strong> in each voucher to settle the bill.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Transaction</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Account</th>
+<th>Particulars</th>
+<th>Against bill</th>
+<th style="text-align: right;">Amount (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13</td>
+<td>22-04-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Textile Hub</td>
+<td>TH/101</td>
+<td style="text-align: right;">40,000</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>25-04-2025</td>
+<td>Receipt (<code>F6</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Fashion House</td>
+<td>the sales invoice</td>
+<td style="text-align: right;">50,000</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>04-06-2025</td>
+<td>Receipt (<code>F6</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Fashion House</td>
+<td>the sales invoice</td>
+<td style="text-align: right;">28,400</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>07-06-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Textile Hub</td>
+<td>TH/101</td>
+<td style="text-align: right;">30,500</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> both bills fully settled, but the last payments are late.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p9-s6"><details open><summary data-title="View the interest calculation"><span class="num"><span>6</span></span><span>View the interest calculation</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>Interest Calculation</strong> and press <code>Enter</code> (or use <strong>Display More Reports -&gt; Statements of Accounts -&gt; Interest Calculation</strong>).</li>
+<li>Select <strong>Fashion House</strong>, then <strong>Textile Hub</strong>, and set the period 01-04-2025 to 30-06-2025.</li>
+</ol>
+<p><strong>Interest receivable from Fashion House (18% p.a.)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Working</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Invoice 20-04-2025, due 05-05-2025</td>
+<td>78,400</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Paid 25-04-2025 (before the due date)</td>
+<td>50,000</td>
+<td>no interest</td>
+</tr>
+<tr class="odd">
+<td>Overdue balance</td>
+<td>78,400 - 50,000</td>
+<td>28,400</td>
+</tr>
+<tr class="even">
+<td>Paid 04-06-2025: overdue from 05-05-2025</td>
+<td>30 days = 1 month</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Interest</td>
+<td>28,400 x 18% x 1/12</td>
+<td><strong>₹426</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interest payable to Textile Hub (12% p.a.)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Working</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Invoice 08-04-2025, due 08-05-2025</td>
+<td>70,500</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Paid 22-04-2025 (before the due date)</td>
+<td>40,000</td>
+<td>no interest</td>
+</tr>
+<tr class="odd">
+<td>Overdue balance</td>
+<td>70,500 - 40,000</td>
+<td>30,500</td>
+</tr>
+<tr class="even">
+<td>Paid 07-06-2025: overdue from 08-05-2025</td>
+<td>30 days = 1 month</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Interest</td>
+<td>30,500 x 12% x 1/12</td>
+<td><strong>₹305</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> interest receivable of about <strong>₹426</strong> and interest payable of about <strong>₹305</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p9-s7"><details open><summary data-title="Book the interest receivable (Journal)"><span class="num"><span>7</span></span><span>Book the interest receivable (Journal)</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Voucher / key / date:</strong> Journal, <code>F7</code>, 30-06-2025.</li>
+<li><strong>Dr</strong> Fashion House 426. <strong>Cr</strong> Interest from Customers 426.</li>
+<li><strong>Narration:</strong> Interest on delayed payment, 18% p.a.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Fashion House with a balance of <strong>₹426 Dr</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s7" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p9-s8"><details open><summary data-title="Book the interest payable (Journal)"><span class="num"><span>8</span></span><span>Book the interest payable (Journal)</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Voucher / key / date:</strong> Journal, <code>F7</code>, 30-06-2025.</li>
+<li><strong>Dr</strong> Interest to Suppliers 305. <strong>Cr</strong> Textile Hub 305.</li>
+<li><strong>Narration:</strong> Interest on delayed payment, 12% p.a.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Textile Hub with a balance of <strong>₹305 Cr</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s8" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p9-s9"><details open><summary data-title="View the ledgers and groups"><span class="num"><span>9</span></span><span>View the ledgers and groups</span></summary>
+<div class="stepbody"><p>Open the <strong>Group Summary</strong> for <em>Interest Receivable</em> and <em>Interest Payable</em> and the <strong>Ledger</strong> of each party.</p>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Account</th>
+<th style="text-align: right;">Balance (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Interest Receivable (group): Interest from Customers</td>
+<td style="text-align: right;">426 Cr (income)</td>
+</tr>
+<tr class="even">
+<td>Interest Payable (group): Interest to Suppliers</td>
+<td style="text-align: right;">305 Dr (expense)</td>
+</tr>
+<tr class="odd">
+<td>Fashion House</td>
+<td style="text-align: right;">426 Dr</td>
+</tr>
+<tr class="even">
+<td>Textile Hub</td>
+<td style="text-align: right;">305 Cr</td>
+</tr>
+<tr class="odd">
+<td>Net interest income</td>
+<td style="text-align: right;">121</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> an interest income of ₹426, an interest expense of ₹305 and a net of <strong>₹121</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p9-s9" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 9.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p9-c-0" id="p9-c-0"><label for="p9-c-0">Interest calculation is enabled and both party ledgers have their rate and credit period.
+</label></li><li><input type="checkbox" data-key="p9-c-1" id="p9-c-1"><label for="p9-c-1">The two groups, Interest Receivable and Interest Payable, and their ledgers are created.
+</label></li><li><input type="checkbox" data-key="p9-c-2" id="p9-c-2"><label for="p9-c-2">Interest receivable is ₹426 and interest payable is ₹305.
+</label></li><li><input type="checkbox" data-key="p9-c-3" id="p9-c-3"><label for="p9-c-3">Both interest journals are passed and the party balances are ₹426 Dr and ₹305 Cr.
+</label></li></ul></div>
+<p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
+<nav class="pager" id="pager" aria-label="Previous and next program"></nav>
+</main>
+<footer>Tally Prime practical manual</footer>
+</body>
+</html>
