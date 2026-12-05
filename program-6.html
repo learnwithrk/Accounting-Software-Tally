@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Program 6: Inventory Vouchers | Tally Prime Lab</title>
+<meta name="description" content="Order, note, rejection, material in and out, stock journal and physical stock vouchers.">
+<link rel="stylesheet" href="style.css">
+<script src="programs.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body data-program="6">
+<main>
+<h1>Program 6: Inventory Vouchers</h1>
+<p class="lead">Order, note, rejection, material in and out, stock journal and physical stock vouchers.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">Inventory</span><span class="chip">About 90 min</span></div>
+<noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Pass Purchase Order, Sales Order, Receipt Note, Delivery Note, Rejection In and Rejection Out vouchers.</li><li>Use Material Out and Material In vouchers for job work.</li><li>Record a Stock Journal and a Physical Stock voucher.</li><li>Link invoices to receipt and delivery notes and check the stock and order position.</li></ol></div><h2>Case study</h2><p>Mayura Garments buys cotton fabric, has it stitched into shirts by a job worker and sells the shirts to Fashion House. The transactions of April 2025 that involve stock and orders are given below. The numbering follows the full list of transactions of the case study. Create the masters and pass each transaction through its own voucher.</p><details class="case"><summary>Transactions of April 2025 (tap to open)</summary><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>01-Apr-2025</td>
+<td>Purchase Order</td>
+<td>PO/001 to Textile Hub for 500 Mtr of Cotton Fabric at ₹150 per metre.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>05-Apr-2025</td>
+<td>Receipt Note</td>
+<td>RN/001: 480 Mtr of Cotton Fabric received from Textile Hub against PO/001.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>07-Apr-2025</td>
+<td>Rejection Out</td>
+<td>10 Mtr found damaged and returned to Textile Hub.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>08-Apr-2025</td>
+<td>Purchase</td>
+<td>Invoice for the accepted 470 Mtr at ₹150 (₹70,500) against RN/001.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>10-Apr-2025</td>
+<td>Sales Order</td>
+<td>SO/001 from Fashion House for 100 Finished Shirts at ₹800.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>12-Apr-2025</td>
+<td>Stock Journal</td>
+<td>100 Mtr of Cotton Fabric moved from Main Warehouse to Production Godown for shirt manufacturing.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>13-Apr-2025</td>
+<td>Material Out</td>
+<td>100 Mtr of Cotton Fabric sent to the job worker Stitch Works for stitching.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>14-Apr-2025</td>
+<td>Material In</td>
+<td>100 Finished Shirts received from Stitch Works at ₹400 each (fabric ₹150 + stitching ₹250).</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>14-Apr-2025</td>
+<td>Purchase</td>
+<td>Stitching charges of ₹25,000 (100 shirts at ₹250) payable to Stitch Works.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>15-Apr-2025</td>
+<td>Delivery Note</td>
+<td>DN/001: 100 Finished Shirts delivered to Fashion House against SO/001.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>18-Apr-2025</td>
+<td>Rejection In</td>
+<td>Fashion House returned 2 shirts because of size issues.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>20-Apr-2025</td>
+<td>Sales</td>
+<td>Invoice to Fashion House for the accepted 98 shirts at ₹800 (₹78,400) against DN/001.</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>30-Apr-2025</td>
+<td>Physical Stock</td>
+<td>Month-end audit: book stock of Cotton Fabric in Main Warehouse 370 Mtr, actual count 368 Mtr.</td>
+</tr>
+</tbody>
+</table>
+</details><h2>Concepts in brief</h2><ul><li><strong>Purchase Order</strong> and <strong>Sales Order</strong> record commitments; they do not change stock or accounts.</li><li><strong>Receipt Note</strong> and <strong>Delivery Note</strong> record goods received or delivered before the invoice. <strong>Rejection Out</strong> and <strong>Rejection In</strong> record goods sent back to a supplier or returned by a customer.</li><li><strong>Material Out</strong> and <strong>Material In</strong> record goods sent to and received from a job worker.</li><li><strong>Stock Journal</strong> moves stock between godowns. <strong>Physical Stock</strong> corrects book stock to the counted quantity.</li></ul><div class="warning"><strong>Rule.</strong> Pass every transaction only through its own voucher. Order, note, rejection, material and stock vouchers do not change the accounts; the Purchase and Sales vouchers do.</div><h2>Steps</h2><section class="step" id="p6-s1"><details open><summary data-title="Create the company and enable the order and job-work features"><span class="num"><span>1</span></span><span>Create the company and enable the order and job-work features</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and create a new company.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>Mayura Garments (Inventory Vouchers)</td>
+</tr>
+<tr class="even">
+<td><strong>Financial year beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="odd">
+<td><strong>Books beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="even">
+<td><strong>Maintain</strong></td>
+<td>Accounts with Inventory</td>
+</tr>
+<tr class="odd">
+<td><strong>Base currency symbol</strong></td>
+<td>₹</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Press <code>Ctrl + A</code> to accept. Press <code>F11</code> (<strong>Features</strong>) -&gt; <strong>Inventory Features</strong> and set <strong>Yes</strong> for: integrate accounts with inventory, use multiple godowns, enable purchase order processing, enable sales order processing, and enable job order processing.</li>
+<li>Press <code>Ctrl + A</code> to save, then press <code>F2</code> and set the period 01-04-2025 to 31-03-2026.</li>
+</ol>
+<div class="note">
+<p>Option names differ slightly between Tally releases. If a voucher type is missing later, return to this screen. Voucher shortcuts also differ, so you can always press <code>Alt + G</code> -&gt; <strong>Create Voucher</strong> and pick the voucher by name (press <code>F10</code> for <em>Other Vouchers</em>).</p>
+</div>
+<div class="see"><strong>You should see:</strong> <strong>Mayura Garments (Inventory Vouchers)</strong> with order and job-work vouchers available.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s2"><details open><summary data-title="Create the units, stock groups and godowns"><span class="num"><span>2</span></span><span>Create the units, stock groups and godowns</span></summary>
+<div class="stepbody"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Master</th>
+<th>Navigation</th>
+<th>Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Units</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Unit</strong></td>
+<td>Mtr (Metres), Nos (Numbers), both simple</td>
+</tr>
+<tr class="even">
+<td><strong>Stock groups</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Stock Group</strong></td>
+<td>Raw Material; Finished Goods (under Primary)</td>
+</tr>
+<tr class="odd">
+<td><strong>Godowns</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Godown</strong></td>
+<td>Main Warehouse; Production Godown (under Primary)</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> two units, two stock groups and two godowns.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s3"><details open><summary data-title="Create the stock items and ledgers"><span class="num"><span>3</span></span><span>Create the stock items and ledgers</span></summary>
+<div class="stepbody"><p><strong>Stock items</strong> (<code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Stock Item</strong>), no opening balance:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th>Under</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cotton Fabric</td>
+<td>Raw Material</td>
+<td>Mtr</td>
+</tr>
+<tr class="even">
+<td>Finished Shirts</td>
+<td>Finished Goods</td>
+<td>Nos</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ledgers</strong> (<code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Extra settings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Textile Hub</td>
+<td>Sundry Creditors</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Stitch Works</td>
+<td>Sundry Creditors</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Fashion House</td>
+<td>Sundry Debtors</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Purchases</td>
+<td>Purchase Accounts</td>
+<td>Inventory values are affected = Yes</td>
+</tr>
+<tr class="odd">
+<td>Sales</td>
+<td>Sales Accounts</td>
+<td>Inventory values are affected = Yes</td>
+</tr>
+<tr class="even">
+<td>Job Work Charges</td>
+<td>Direct Expenses</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> two stock items and six ledgers created.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s4"><details open><summary data-title="Transaction 1: Purchase Order PO/001"><span class="num"><span>4</span></span><span>Transaction 1: Purchase Order PO/001</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>Alt + G</code> -&gt; <strong>Create Voucher</strong> -&gt; <strong>Purchase Order</strong> (<code>Ctrl + F4</code>). Date 01-04-2025. <strong>Order no.</strong> <code>PO/001</code>.</li>
+<li><strong>Party A/c name:</strong> Textile Hub. <strong>Item:</strong> Cotton Fabric, <strong>500 Mtr</strong> at <strong>₹150</strong>, <strong>Godown:</strong> Main Warehouse. Amount ₹75,000.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="note">
+<p>A Purchase Order only records the order. It does not change stock or accounts.</p>
+</div>
+<div class="see"><strong>You should see:</strong> an order of 500 Mtr pending.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s5"><details open><summary data-title="Transaction 2: Receipt Note RN/001"><span class="num"><span>5</span></span><span>Transaction 2: Receipt Note RN/001</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Receipt Note</strong> (<code>Alt + F9</code>), date 05-04-2025. <strong>Receipt note no.</strong> <code>RN/001</code>.</li>
+<li><strong>Party A/c name:</strong> Textile Hub. <strong>Order no.:</strong> choose <code>PO/001</code>.</li>
+<li><strong>Item:</strong> Cotton Fabric, <strong>480 Mtr</strong> at ₹150, <strong>Godown:</strong> Main Warehouse.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> stock of Cotton Fabric increased by 480 Mtr and the order balance reduced to 20 Mtr.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s6"><details open><summary data-title="Transaction 3: Rejection Out"><span class="num"><span>6</span></span><span>Transaction 3: Rejection Out</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Rejection Out</strong> (<code>Ctrl + F7</code>), date 07-04-2025. <strong>Party A/c name:</strong> Textile Hub.</li>
+<li><strong>Item:</strong> Cotton Fabric, <strong>10 Mtr</strong> at ₹150, <strong>Godown:</strong> Main Warehouse. Tracking: choose <code>RN/001</code>.</li>
+<li><strong>Narration:</strong> Damaged fabric returned to supplier.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Cotton Fabric stock of <strong>470 Mtr</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s7"><details open><summary data-title="Transaction 4: Purchase voucher (invoice for accepted fabric)"><span class="num"><span>7</span></span><span>Transaction 4: Purchase voucher (invoice for accepted fabric)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F9</code> (<strong>Purchase</strong>), date 08-04-2025, <strong>Item Invoice</strong> mode. <strong>Supplier invoice no.</strong> <code>TH/101</code>.</li>
+<li><strong>Party A/c name:</strong> Textile Hub. <strong>Purchase ledger:</strong> Purchases.</li>
+<li><strong>Tracking:</strong> choose <code>RN/001</code>. <strong>Item:</strong> Cotton Fabric, <strong>470 Mtr</strong> at ₹150 = <strong>₹70,500</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Textile Hub with <strong>₹70,500</strong> payable.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s7" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s8"><details open><summary data-title="Transaction 5: Sales Order SO/001"><span class="num"><span>8</span></span><span>Transaction 5: Sales Order SO/001</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Sales Order</strong> (<code>Ctrl + F5</code>), date 10-04-2025. <strong>Order no.</strong> <code>SO/001</code>.</li>
+<li><strong>Party A/c name:</strong> Fashion House. <strong>Item:</strong> Finished Shirts, <strong>100 Nos</strong> at <strong>₹800</strong>. Amount ₹80,000.</li>
+<li>Accept with <code>Ctrl + A</code>. This voucher does not change stock or accounts.</li>
+</ul>
+<label class="done-row"><input type="checkbox" data-key="p6-s8" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s9"><details open><summary data-title="Transaction 6: Stock Journal (godown transfer)"><span class="num"><span>9</span></span><span>Transaction 6: Stock Journal (godown transfer)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>Alt + F7</code> (<strong>Stock Journal</strong>), date 12-04-2025.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Godown</th>
+<th>Item</th>
+<th style="text-align: right;">Qty</th>
+<th style="text-align: right;">Rate (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source (Consumption)</td>
+<td>Main Warehouse</td>
+<td>Cotton Fabric</td>
+<td style="text-align: right;">100 Mtr</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr class="even">
+<td>Destination (Production)</td>
+<td>Production Godown</td>
+<td>Cotton Fabric</td>
+<td style="text-align: right;">100 Mtr</td>
+<td style="text-align: right;">150</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Narration:</strong> Fabric moved for shirt manufacturing. Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Cotton Fabric: Main Warehouse 370 Mtr, Production Godown 100 Mtr.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s9" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s10"><details open><summary data-title="Transaction 7: Material Out (fabric sent to the job worker)"><span class="num"><span>10</span></span><span>Transaction 7: Material Out (fabric sent to the job worker)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F10</code> (<strong>Other Vouchers</strong>) and choose <strong>Material Out</strong>, date 13-04-2025.</li>
+<li><strong>Party A/c name:</strong> Stitch Works. <strong>Source godown:</strong> Production Godown.</li>
+<li><strong>Item:</strong> Cotton Fabric, <strong>100 Mtr</strong> at ₹150.</li>
+<li><strong>Narration:</strong> Fabric issued for stitching shirts. Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Cotton Fabric in Production Godown reduced to <strong>nil</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s10" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s11"><details open><summary data-title="Transaction 8: Material In (shirts received from the job worker)"><span class="num"><span>11</span></span><span>Transaction 8: Material In (shirts received from the job worker)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F10</code> and choose <strong>Material In</strong>, date 14-04-2025. <strong>Party A/c name:</strong> Stitch Works.</li>
+<li><strong>Item:</strong> Finished Shirts, <strong>100 Nos</strong> at <strong>₹400</strong> (fabric ₹150 + stitching ₹250). <strong>Godown:</strong> Main Warehouse.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> <strong>100 Nos</strong> of Finished Shirts (₹40,000) in Main Warehouse.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s11" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s12"><details open><summary data-title="Transaction 9: Purchase voucher (job work charges)"><span class="num"><span>12</span></span><span>Transaction 9: Purchase voucher (job work charges)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F9</code>, date 14-04-2025, <strong>Accounting Invoice</strong> mode (<code>Ctrl + H</code>).</li>
+<li><strong>Party A/c name:</strong> Stitch Works. <strong>Ledger:</strong> Job Work Charges, <strong>25,000</strong> (100 shirts at ₹250).</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Stitch Works with <strong>₹25,000</strong> payable.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s12" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s13"><details open><summary data-title="Transaction 10: Delivery Note DN/001"><span class="num"><span>13</span></span><span>Transaction 10: Delivery Note DN/001</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Delivery Note</strong> (<code>Alt + F8</code>), date 15-04-2025. <strong>Delivery note no.</strong> <code>DN/001</code>.</li>
+<li><strong>Party A/c name:</strong> Fashion House. <strong>Order no.:</strong> choose <code>SO/001</code>.</li>
+<li><strong>Item:</strong> Finished Shirts, <strong>100 Nos</strong> at ₹800, <strong>Godown:</strong> Main Warehouse.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Finished Shirts stock at <strong>nil</strong> and the sales order balance at <strong>nil</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s13" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s14"><details open><summary data-title="Transaction 11: Rejection In"><span class="num"><span>14</span></span><span>Transaction 11: Rejection In</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Rejection In</strong> (<code>Ctrl + F6</code>), date 18-04-2025. <strong>Party A/c name:</strong> Fashion House. Tracking: choose <code>DN/001</code>.</li>
+<li><strong>Item:</strong> Finished Shirts, <strong>2 Nos</strong>, <strong>Godown:</strong> Main Warehouse.</li>
+<li><strong>Narration:</strong> Returned because of size issues. Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> <strong>2 Nos</strong> of Finished Shirts back in Main Warehouse.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s14" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s15"><details open><summary data-title="Transaction 12: Sales voucher (invoice for accepted shirts)"><span class="num"><span>15</span></span><span>Transaction 12: Sales voucher (invoice for accepted shirts)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F8</code> (<strong>Sales</strong>), date 20-04-2025, <strong>Item Invoice</strong> mode.</li>
+<li><strong>Party A/c name:</strong> Fashion House. <strong>Sales ledger:</strong> Sales. <strong>Tracking:</strong> choose <code>DN/001</code>.</li>
+<li><strong>Item:</strong> Finished Shirts, <strong>98 Nos</strong> at ₹800 = <strong>₹78,400</strong>. Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Fashion House with <strong>₹78,400</strong> receivable.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s15" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s16"><details open><summary data-title="Transaction 17: Physical Stock voucher (month-end audit)"><span class="num"><span>16</span></span><span>Transaction 17: Physical Stock voucher (month-end audit)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>Alt + F10</code> (<strong>Physical Stock</strong>), date 30-04-2025. <strong>Godown:</strong> Main Warehouse.</li>
+<li><strong>Item:</strong> Cotton Fabric. <strong>Book quantity</strong> 370 Mtr (shown by Tally); enter the <strong>Physical quantity</strong> <strong>368 Mtr</strong>.</li>
+<li><strong>Narration:</strong> Shortage of 2 Mtr found at month-end audit. Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="note">
+<p>The shortage of 2 Mtr is valued at ₹150 = ₹300. The Physical Stock voucher corrects the stock quantity to the counted figure.</p>
+</div>
+<div class="see"><strong>You should see:</strong> Cotton Fabric closing at <strong>368 Mtr</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s16" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p6-s17"><details open><summary data-title="Check the orders, stock and Day Book"><span class="num"><span>17</span></span><span>Check the orders, stock and Day Book</span></summary>
+<div class="stepbody"><ol type="1">
+<li><code>Alt + G</code> -&gt; <strong>Purchase Order Outstandings</strong> and <strong>Sales Order Outstandings</strong>.</li>
+<li><code>Alt + G</code> -&gt; <strong>Stock Summary</strong> (period 01-04-2025 to 31-03-2026).</li>
+<li><code>Alt + G</code> -&gt; <strong>Day Book</strong> and count the vouchers.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Purchase Order PO/001</td>
+<td>500 Mtr ordered, 480 Mtr received, <strong>20 Mtr pending</strong> (₹3,000)</td>
+</tr>
+<tr class="even">
+<td>Sales Order SO/001</td>
+<td>100 Nos ordered, 100 Nos delivered, <strong>nil pending</strong></td>
+</tr>
+<tr class="odd">
+<td>Day Book</td>
+<td><strong>13 vouchers</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th>Quantity working</th>
+<th style="text-align: right;">Closing</th>
+<th style="text-align: right;">Rate (₹)</th>
+<th style="text-align: right;">Value (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cotton Fabric</td>
+<td>480 received - 10 rejected - 100 sent to job worker - 2 shortage</td>
+<td style="text-align: right;">368 Mtr</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">55,200</td>
+</tr>
+<tr class="even">
+<td>Finished Shirts</td>
+<td>100 received - 100 delivered + 2 returned</td>
+<td style="text-align: right;">2 Nos</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">800</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>56,000</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th style="text-align: right;">Balance (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Textile Hub</td>
+<td style="text-align: right;">70,500 Cr</td>
+</tr>
+<tr class="even">
+<td>Stitch Works</td>
+<td style="text-align: right;">25,000 Cr</td>
+</tr>
+<tr class="odd">
+<td>Fashion House</td>
+<td style="text-align: right;">78,400 Dr</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> closing stock of <strong>₹56,000</strong> and 13 vouchers in the Day Book.
+</div><label class="done-row"><input type="checkbox" data-key="p6-s17" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 6.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p6-c-0" id="p6-c-0"><label for="p6-c-0">Order vouchers, notes, rejections, material in and out, the stock journal and the physical stock voucher are all passed.
+</label></li><li><input type="checkbox" data-key="p6-c-1" id="p6-c-1"><label for="p6-c-1">Purchase Order PO/001 shows 20 Mtr pending and Sales Order SO/001 shows nil pending.
+</label></li><li><input type="checkbox" data-key="p6-c-2" id="p6-c-2"><label for="p6-c-2">Cotton Fabric closes at 368 Mtr (₹55,200) and Finished Shirts at 2 Nos (₹800).
+</label></li><li><input type="checkbox" data-key="p6-c-3" id="p6-c-3"><label for="p6-c-3">The Day Book shows 13 vouchers.
+</label></li></ul></div>
+<p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
+<nav class="pager" id="pager" aria-label="Previous and next program"></nav>
+</main>
+<footer>Tally Prime practical manual</footer>
+</body>
+</html>
