@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Program 8: Bank Reconciliation Statement | Tally Prime Lab</title>
+<meta name="description" content="Bank data entry, list of reconciled entries and the reconciled statement.">
+<link rel="stylesheet" href="style.css">
+<script src="programs.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body data-program="8">
+<main>
+<h1>Program 8: Bank Reconciliation Statement</h1>
+<p class="lead">Bank data entry, list of reconciled entries and the reconciled statement.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">Banking</span><span class="chip">About 45 min</span></div>
+<noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Enter bank transactions with cheque details.</li><li>Enter the bank date against the entries that appear in the bank statement.</li><li>List the reconciled and unreconciled entries.</li><li>View the reconciled statement and explain the difference between the book and bank balances.</li></ol></div><h2>Case study</h2><p>Mayura Garments keeps its bank account with HDFC Bank. The opening balance on 1 April 2025 is ₹2,00,000. The bank transactions of April 2025 and the bank statement are given below. Pass the transactions, enter the bank dates and prepare the reconciliation statement as on 30 April 2025. The numbering follows the full list of transactions of the case study.</p><details class="case"><summary>Bank transactions of April 2025 (tap to open)</summary><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13</td>
+<td>22-Apr-2025</td>
+<td>Payment</td>
+<td>Paid ₹40,000 to Textile Hub by cheque no. 100001.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>25-Apr-2025</td>
+<td>Receipt</td>
+<td>Received ₹50,000 from Fashion House by cheque no. 458921 and deposited it in the bank.</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>26-Apr-2025</td>
+<td>Payment</td>
+<td>Paid rent ₹10,000 by cheque no. 100002.</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>30-Apr-2025</td>
+<td>Payment</td>
+<td>Bank charges of ₹250 debited by the bank, entered from the bank statement.</td>
+</tr>
+</tbody>
+</table>
+</details><details class="case"><summary>Bank statement for April 2025 (tap to open)</summary><table>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Particulars</th>
+<th style="text-align: right;">Withdrawal (₹)</th>
+<th style="text-align: right;">Deposit (₹)</th>
+<th style="text-align: right;">Balance (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01-Apr-2025</td>
+<td>Opening balance</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">2,00,000</td>
+</tr>
+<tr class="even">
+<td>24-Apr-2025</td>
+<td>Cheque 100001 cleared</td>
+<td style="text-align: right;">40,000</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1,60,000</td>
+</tr>
+<tr class="odd">
+<td>28-Apr-2025</td>
+<td>Cheque deposit 458921 credited</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">2,10,000</td>
+</tr>
+<tr class="even">
+<td>30-Apr-2025</td>
+<td>Bank charges</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">2,09,750</td>
+</tr>
+</tbody>
+</table>
+</details><h2>Concepts in brief</h2><ul><li><strong>Bank reconciliation</strong> compares the bank ledger in the books with the bank statement.</li><li>A <strong>bank date</strong> is the date on which the bank cleared the entry. Entries without a bank date are <strong>unreconciled</strong>.</li><li>Typical differences: <strong>cheques issued but not presented</strong>, cheques deposited but not credited, and bank charges not yet recorded in the books.</li></ul><div class="warning"><strong>Rule.</strong> Pass each transaction only through its own voucher: Payment for payments and Receipt for the cheque received.</div><h2>Steps</h2><section class="step" id="p8-s1"><details open><summary data-title="Create the company and the ledgers"><span class="num"><span>1</span></span><span>Create the company and the ledgers</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and create a company.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>Mayura Garments (Bank)</td>
+</tr>
+<tr class="even">
+<td><strong>Financial year beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="odd">
+<td><strong>Books beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="even">
+<td><strong>Maintain</strong></td>
+<td>Accounts Only</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Create these ledgers (<code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>):</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Opening balance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital A/c</td>
+<td>Capital Account</td>
+<td>2,00,000 Cr</td>
+</tr>
+<tr class="even">
+<td>HDFC Bank A/c</td>
+<td>Bank Accounts</td>
+<td>2,00,000 Dr</td>
+</tr>
+<tr class="odd">
+<td>Textile Hub</td>
+<td>Sundry Creditors</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Fashion House</td>
+<td>Sundry Debtors</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Rent</td>
+<td>Indirect Expenses</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Bank Charges</td>
+<td>Indirect Expenses</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the opening balance of the bank is <strong>₹2,00,000</strong> and the opening balances agree.
+</div><label class="done-row"><input type="checkbox" data-key="p8-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p8-s2"><details open><summary data-title="Pass the bank vouchers (bank data entry)"><span class="num"><span>2</span></span><span>Pass the bank vouchers (bank data entry)</span></summary>
+<div class="stepbody"><p>Press <code>F2</code> and set the period 01-04-2025 to 30-04-2025. Pass these vouchers. In the bank details of each cheque voucher set <strong>Transaction type</strong> = Cheque and enter the <strong>Instrument no.</strong></p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Transaction</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Account</th>
+<th>Particulars</th>
+<th>Cheque no.</th>
+<th style="text-align: right;">Amount (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13</td>
+<td>22-04-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Textile Hub</td>
+<td>100001</td>
+<td style="text-align: right;">40,000</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>25-04-2025</td>
+<td>Receipt (<code>F6</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Fashion House</td>
+<td>458921</td>
+<td style="text-align: right;">50,000</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>26-04-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Rent</td>
+<td>100002</td>
+<td style="text-align: right;">10,000</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>30-04-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Bank Charges</td>
+<td>-</td>
+<td style="text-align: right;">250</td>
+</tr>
+</tbody>
+</table>
+<p>Accept each voucher with <code>Ctrl + A</code>.</p>
+<div class="note">
+<p>The bank charges of ₹250 are entered from the bank statement, so they reach the books only after the statement is received.</p>
+</div>
+<div class="see"><strong>You should see:</strong> a book balance of <strong>₹1,99,750</strong> (2,00,000 - 40,000 + 50,000 - 10,000 - 250).
+</div><label class="done-row"><input type="checkbox" data-key="p8-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p8-s3"><details open><summary data-title="Enter the bank statement dates (list of reconciled entries)"><span class="num"><span>3</span></span><span>Enter the bank statement dates (list of reconciled entries)</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>Bank Reconciliation</strong> and press <code>Enter</code>. Select <strong>HDFC Bank A/c</strong> and set the period 01-04-2025 to 30-04-2025.</li>
+<li>Compare each line with the bank statement in the case study. For every entry that appears in the statement, enter its date in the <strong>Bank Date</strong> column:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Voucher</th>
+<th>Bank Date to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Payment, Textile Hub, 40,000</td>
+<td>24-04-2025</td>
+</tr>
+<tr class="even">
+<td>Receipt, Fashion House, 50,000</td>
+<td>28-04-2025</td>
+</tr>
+<tr class="odd">
+<td>Payment, Bank Charges, 250</td>
+<td>30-04-2025</td>
+</tr>
+<tr class="even">
+<td>Payment, Rent, 10,000 (cheque 100002)</td>
+<td>Leave blank: not yet presented</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>Press <code>Ctrl + A</code> to save.</li>
+</ol>
+<div class="note">
+<p>Entries with a bank date are <em>reconciled</em>. Entries without one stay <em>unreconciled</em> and appear in the reconciliation statement.</p>
+</div>
+<div class="see"><strong>You should see:</strong> three entries reconciled and one (the rent cheque of ₹10,000) unreconciled.
+</div><label class="done-row"><input type="checkbox" data-key="p8-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p8-s4"><details open><summary data-title="View the reconciled and unreconciled entries"><span class="num"><span>4</span></span><span>View the reconciled and unreconciled entries</span></summary>
+<div class="stepbody"><ol type="1">
+<li>In the <strong>Bank Reconciliation</strong> screen, press <code>Ctrl + H</code> (<strong>Change View</strong>) and choose the reconciled list (in some releases <code>F5</code> toggles between reconciled and unreconciled entries).</li>
+<li>Check both lists:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>List</th>
+<th>Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Reconciled</strong></td>
+<td>Cheque 100001 (24-04-2025), deposit 458921 (28-04-2025), bank charges (30-04-2025)</td>
+</tr>
+<tr class="even">
+<td><strong>Unreconciled</strong></td>
+<td>Cheque 100002, Rent, ₹10,000 (26-04-2025)</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> one unreconciled entry of <strong>₹10,000</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p8-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p8-s5"><details open><summary data-title="View the reconciled statement"><span class="num"><span>5</span></span><span>View the reconciled statement</span></summary>
+<div class="stepbody"><p>Open the <strong>Bank Reconciliation</strong> report for <strong>HDFC Bank A/c</strong> as on 30-04-2025 and choose the summary view (<strong>Reconciliation Summary</strong>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Particulars</th>
+<th style="text-align: right;">₹</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Balance as per company books</td>
+<td style="text-align: right;">1,99,750</td>
+</tr>
+<tr class="even">
+<td>Add: Cheques issued but not presented (cheque 100002, Rent)</td>
+<td style="text-align: right;">10,000</td>
+</tr>
+<tr class="odd">
+<td><strong>Balance as per bank</strong></td>
+<td style="text-align: right;"><strong>2,09,750</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The balance as per the bank statement is ₹2,09,750, so the books and the bank agree.</p>
+<div class="see"><strong>You should see:</strong> a balance as per bank of <strong>₹2,09,750</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p8-s5" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 8.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p8-c-0" id="p8-c-0"><label for="p8-c-0">The four bank vouchers are passed with their cheque numbers.
+</label></li><li><input type="checkbox" data-key="p8-c-1" id="p8-c-1"><label for="p8-c-1">The book balance is ₹1,99,750.
+</label></li><li><input type="checkbox" data-key="p8-c-2" id="p8-c-2"><label for="p8-c-2">Three entries are reconciled with their bank dates; the rent cheque of ₹10,000 is unreconciled.
+</label></li><li><input type="checkbox" data-key="p8-c-3" id="p8-c-3"><label for="p8-c-3">The reconciled statement shows a balance as per bank of ₹2,09,750.
+</label></li></ul></div>
+<p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
+<nav class="pager" id="pager" aria-label="Previous and next program"></nav>
+</main>
+<footer>Tally Prime practical manual</footer>
+</body>
+</html>
