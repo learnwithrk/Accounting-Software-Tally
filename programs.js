@@ -25,6 +25,8 @@ window.PROGRAMS = [
     desc: "Interest receivable and payable: groups, ledgers and journals." },
   { n: 10, ready: true,  file: "program-10.html", minutes: 90, title: "Preparation of Ratio Analysis",
     desc: "Ratios, Funds Flow Statement and Cash Flow Statement." },
-  { n: 11, ready: false, file: "program-11.html", title: "Program 11", desc: "To be added." },
-  { n: 12, ready: false, file: "program-12.html", title: "Program 12", desc: "To be added." }
+  { n: 11, ready: true,  file: "program-11.html", minutes: 75, title: "Enabling GST",
+    desc: "Intra-state and inter-state supply, returns, GST reports and audit trail." },
+  { n: 12, ready: true,  file: "program-12.html", minutes: 45, title: "Cheque Printing",
+    desc: "Cheque details, cheque book and printing." }
 ];
