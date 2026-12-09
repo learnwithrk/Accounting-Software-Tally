@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Program 12: Cheque Printing | Tally Prime Lab</title>
+<meta name="description" content="Cheque details, cheque book, printing and the bank book.">
+<link rel="stylesheet" href="style.css">
+<script src="programs.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body data-program="12">
+<main>
+<h1>Program 12: Cheque Printing</h1>
+<p class="lead">Cheque details, cheque book, printing and the bank book.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">Banking</span><span class="chip">About 45 min</span></div>
+<noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Enable cheque printing for a bank ledger and enter its cheque book details.</li><li>Enter cheque number, date and the name on the cheque in a payment voucher.</li><li>Print cheques with the payee, the amount in words and the crossing.</li><li>Check the cheque payments in the bank book.</li></ol></div><h2>Case study</h2><p>Mayura Traders pays its suppliers and its landlord by cheque drawn on HDFC Bank. The opening bank balance on 1 April 2025 is ₹5,00,000 and the cheque book runs from number 100101 to 100125. The three cheque payments of April 2025 are given below. The numbering follows the full list of transactions of the case study. Set up cheque printing, pass the payments and print the cheques.</p><details class="case"><summary>Cheque payments of April 2025 (tap to open)</summary><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7</td>
+<td>20-Apr-2025</td>
+<td>Payment</td>
+<td>Paid Kumar Suppliers ₹1,18,000 by cheque no. 100101.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>22-Apr-2025</td>
+<td>Payment</td>
+<td>Paid Delhi Suppliers ₹53,100 (₹59,000 less the return ₹5,900) by cheque no. 100102.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>25-Apr-2025</td>
+<td>Payment</td>
+<td>Paid shop rent ₹15,000 by cheque no. 100103 in favour of Mr. Subramanian.</td>
+</tr>
+</tbody>
+</table>
+</details><h2>Concepts in brief</h2><ul><li><strong>Cheque printing</strong> prints the payee, date, amount in words and amount on the bank's own cheque leaf using the details of a payment voucher.</li><li>The <strong>cheque book</strong> details give the range of cheque numbers; each cheque used is tied to a voucher.</li><li><strong>Account payee</strong> crossing means the money can be credited only to the account of the payee.</li><li>The <strong>favouring name</strong> is the name printed on the cheque; it can differ from the ledger name.</li></ul><div class="warning"><strong>Rule.</strong> Pass each payment only through a Payment voucher with its cheque number, and print the cheque from that voucher.</div><h2>Steps</h2><section class="step" id="p12-s1"><details open><summary data-title="Create the company and the ledgers"><span class="num"><span>1</span></span><span>Create the company and the ledgers</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and create a company.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>Mayura Traders (Cheque)</td>
+</tr>
+<tr class="even">
+<td><strong>Financial year beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="odd">
+<td><strong>Books beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="even">
+<td><strong>Maintain</strong></td>
+<td>Accounts Only</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Create these ledgers (<code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>):</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Opening balance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital A/c</td>
+<td>Capital Account</td>
+<td>5,00,000 Cr</td>
+</tr>
+<tr class="even">
+<td>HDFC Bank A/c</td>
+<td>Bank Accounts</td>
+<td>5,00,000 Dr</td>
+</tr>
+<tr class="odd">
+<td>Kumar Suppliers</td>
+<td>Sundry Creditors</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Delhi Suppliers</td>
+<td>Sundry Creditors</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Rent</td>
+<td>Indirect Expenses</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the opening balance of the bank at <strong>₹5,00,000</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s2"><details open><summary data-title="Enable cheque printing and enter the cheque details of the bank"><span class="num"><span>2</span></span><span>Enable cheque printing and enter the cheque details of the bank</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Open the ledger <strong>HDFC Bank A/c</strong> in alter mode (<code>Alt + G</code> -&gt; <strong>Alter Master</strong> -&gt; <strong>Ledger</strong>).</li>
+<li>Set <strong>Enable cheque printing</strong> = <strong>Yes</strong> and <strong>Set/alter cheque printing configuration</strong> = <strong>Yes</strong>.</li>
+<li>In the cheque printing configuration enter:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cheque format</td>
+<td>The HDFC Bank format if listed, otherwise the default format</td>
+</tr>
+<tr class="even">
+<td>Date format</td>
+<td>DD-MM-YYYY</td>
+</tr>
+<tr class="odd">
+<td>Print amount in words</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Account payee crossing</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li>Enter the <strong>cheque book details</strong>: cheque book name <code>HDFC-1</code>, from number <strong>100101</strong> to number <strong>100125</strong>.</li>
+<li>Press <code>Ctrl + A</code> to save.</li>
+</ol>
+<div class="note">
+<p>The names of these options differ slightly between Tally releases. The aim is to tell Tally which bank, which cheque layout and which cheque numbers to use.</p>
+</div>
+<div class="see"><strong>You should see:</strong> cheque printing enabled for <strong>HDFC Bank A/c</strong> with the cheque book 100101 to 100125.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s3"><details open><summary data-title="Transaction 7: Payment voucher with cheque details"><span class="num"><span>3</span></span><span>Transaction 7: Payment voucher with cheque details</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F5</code> (<strong>Payment</strong>), date 20-04-2025.</li>
+<li><strong>Account:</strong> HDFC Bank A/c. <strong>Particulars:</strong> Kumar Suppliers, <strong>1,18,000</strong>.</li>
+<li>In the bank details set <strong>Transaction type</strong> = Cheque, <strong>Instrument no.</strong> = <strong>100101</strong>, <strong>Instrument date</strong> = 20-04-2025, and <strong>Favouring</strong> = Kumar Suppliers.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> cheque number 100101 on the voucher.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s4"><details open><summary data-title="Transaction 8: Payment voucher with cheque details"><span class="num"><span>4</span></span><span>Transaction 8: Payment voucher with cheque details</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F5</code>, date 22-04-2025.</li>
+<li><strong>Account:</strong> HDFC Bank A/c. <strong>Particulars:</strong> Delhi Suppliers, <strong>53,100</strong>.</li>
+<li>Bank details: <strong>Cheque</strong>, <strong>Instrument no.</strong> <strong>100102</strong>, <strong>Instrument date</strong> 22-04-2025, <strong>Favouring</strong> = Delhi Suppliers.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> cheque number 100102 on the voucher.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s5"><details open><summary data-title="Transaction 9: Payment voucher with a different name on the cheque"><span class="num"><span>5</span></span><span>Transaction 9: Payment voucher with a different name on the cheque</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F5</code>, date 25-04-2025.</li>
+<li><strong>Account:</strong> HDFC Bank A/c. <strong>Particulars:</strong> Rent, <strong>15,000</strong>.</li>
+<li>Bank details: <strong>Cheque</strong>, <strong>Instrument no.</strong> <strong>100103</strong>, <strong>Instrument date</strong> 25-04-2025.</li>
+<li>In <strong>Favouring</strong> (name on the cheque) enter <strong>Mr. Subramanian</strong>, the landlord, since the ledger name <em>Rent</em> is not a person.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> cheque number 100103 in favour of <strong>Mr. Subramanian</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s6"><details open><summary data-title="Print the cheques"><span class="num"><span>6</span></span><span>Print the cheques</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>Cheque Printing</strong> and press <code>Enter</code>. Select <strong>HDFC Bank A/c</strong> and set the period 01-04-2025 to 30-04-2025.</li>
+<li>The list shows the payment vouchers with cheque numbers that are not yet printed. Select a cheque (<code>Space</code> marks it) and press <code>Alt + P</code> (<strong>Print</strong>).</li>
+<li>In the print screen check the preview (or choose <strong>Print to PDF</strong> if no printer is attached) and print.</li>
+</ol>
+<p><strong>Details that must appear on each cheque</strong></p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cheque no.</th>
+<th>Date</th>
+<th>Pay</th>
+<th>Amount in words</th>
+<th style="text-align: right;">Amount (₹)</th>
+<th>Crossing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100101</td>
+<td>20-04-2025</td>
+<td>Kumar Suppliers</td>
+<td>Rupees One Lakh Eighteen Thousand Only</td>
+<td style="text-align: right;">1,18,000.00</td>
+<td>A/c Payee</td>
+</tr>
+<tr class="even">
+<td>100102</td>
+<td>22-04-2025</td>
+<td>Delhi Suppliers</td>
+<td>Rupees Fifty Three Thousand One Hundred Only</td>
+<td style="text-align: right;">53,100.00</td>
+<td>A/c Payee</td>
+</tr>
+<tr class="odd">
+<td>100103</td>
+<td>25-04-2025</td>
+<td>Mr. Subramanian</td>
+<td>Rupees Fifteen Thousand Only</td>
+<td style="text-align: right;">15,000.00</td>
+<td>A/c Payee</td>
+</tr>
+</tbody>
+</table>
+<p>You can also print a cheque directly from the payment voucher by pressing <code>Alt + P</code> while the voucher is open.</p>
+<div class="see"><strong>You should see:</strong> three cheques with the correct payee, date, amount in words and amount.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s7"><details open><summary data-title="Verify the bank book"><span class="num"><span>7</span></span><span>Verify the bank book</span></summary>
+<div class="stepbody"><p>Press <code>Alt + G</code>, type <strong>Bank Book</strong> and press <code>Enter</code>. Select <strong>HDFC Bank A/c</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Particulars</th>
+<th>Cheque no.</th>
+<th style="text-align: right;">Payment (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20-04-2025</td>
+<td>Kumar Suppliers</td>
+<td>100101</td>
+<td style="text-align: right;">1,18,000</td>
+</tr>
+<tr class="even">
+<td>22-04-2025</td>
+<td>Delhi Suppliers</td>
+<td>100102</td>
+<td style="text-align: right;">53,100</td>
+</tr>
+<tr class="odd">
+<td>25-04-2025</td>
+<td>Rent</td>
+<td>100103</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Total payments</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>1,86,100</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Closing balance</strong> (5,00,000 - 1,86,100)</td>
+<td></td>
+<td style="text-align: right;"><strong>3,13,900</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> a closing bank balance of <strong>₹3,13,900</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s7" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 12.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p12-c-0" id="p12-c-0"><label for="p12-c-0">Cheque printing is enabled for HDFC Bank A/c with the cheque book 100101 to 100125.
+</label></li><li><input type="checkbox" data-key="p12-c-1" id="p12-c-1"><label for="p12-c-1">The three payment vouchers carry cheque numbers 100101, 100102 and 100103.
+</label></li><li><input type="checkbox" data-key="p12-c-2" id="p12-c-2"><label for="p12-c-2">The cheque for rent is in favour of Mr. Subramanian.
+</label></li><li><input type="checkbox" data-key="p12-c-3" id="p12-c-3"><label for="p12-c-3">The three cheques print with the correct payee, date, amount in words and amount.
+</label></li><li><input type="checkbox" data-key="p12-c-4" id="p12-c-4"><label for="p12-c-4">The closing bank balance is ₹3,13,900.
+</label></li></ul></div>
+<p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
+<nav class="pager" id="pager" aria-label="Previous and next program"></nav>
+</main>
+<footer>Tally Prime practical manual</footer>
+</body>
+</html>
