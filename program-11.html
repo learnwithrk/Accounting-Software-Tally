@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Program 11: Enabling GST | Tally Prime Lab</title>
-<meta name="description" content="Intra-state and inter-state supplies, return of goods, GST reports and audit trail.">
+<meta name="description" content="Intra-state and inter-state supplies, return of goods, cheque payments, GST reports and audit trail.">
 <link rel="stylesheet" href="style.css">
 <script src="programs.js"></script>
 <script src="script.js" defer></script>
@@ -13,10 +13,10 @@
 <body data-program="11">
 <main>
 <h1>Program 11: Enabling GST</h1>
-<p class="lead">Intra-state and inter-state supplies, return of goods, GST reports and audit trail.</p>
-<div class="meta"><span class="chip">Tally Prime</span><span class="chip">GST</span><span class="chip">About 75 min</span></div>
+<p class="lead">Intra-state and inter-state supplies, return of goods, cheque payments, GST reports and audit trail.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">GST</span><span class="chip">About 90 min</span></div>
 <noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
-<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Enable GST and enter the GST details of the company.</li><li>Record intra-state and inter-state purchases and sales and see CGST, SGST and IGST.</li><li>Record returns of goods with a Credit Note and a Debit Note.</li><li>View the GST reports and the audit trail.</li></ol></div><h2>Case study</h2><p>Mayura Traders, a trader in Chennai, Tamil Nadu, is registered under GST as a regular dealer. GST on its goods is 18% (CGST 9% plus SGST 9% within the state, or IGST 18% between states). The transactions of April 2025 are given below. The numbering follows the full list of transactions of the case study. Enable GST, pass the transactions and prepare the GST reports.</p><details class="case"><summary>GST transactions of April 2025 (tap to open)</summary><table>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Enable GST and enter the GST details of the company.</li><li>Record intra-state and inter-state purchases and sales and see CGST, SGST and IGST.</li><li>Record returns of goods with a Credit Note and a Debit Note, and pass the cheque payments.</li><li>View the GST reports and the audit trail.</li></ol></div><h2>Case study</h2><p>Mayura Traders, a trader in Chennai, Tamil Nadu, is registered under GST as a regular dealer. GST on its goods is 18% (CGST 9% plus SGST 9% within the state, or IGST 18% between states). The opening bank balance on 1 April 2025 is ₹5,00,000. The nine transactions of April 2025 are given below. Enable GST, pass all the transactions and prepare the GST reports.</p><details class="case"><summary>Transactions of April 2025 (tap to open)</summary><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -68,9 +68,27 @@
 <td>Debit Note</td>
 <td>Goods worth ₹5,000 plus IGST ₹900 (₹5,900) returned to Delhi Suppliers.</td>
 </tr>
+<tr class="odd">
+<td>7</td>
+<td>20-Apr-2025</td>
+<td>Payment</td>
+<td>Paid Kumar Suppliers ₹1,18,000 by cheque no. 100101.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>22-Apr-2025</td>
+<td>Payment</td>
+<td>Paid Delhi Suppliers ₹53,100 (₹59,000 less the return ₹5,900) by cheque no. 100102.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>25-Apr-2025</td>
+<td>Payment</td>
+<td>Paid shop rent ₹15,000 by cheque no. 100103 in favour of Mr. Subramanian.</td>
+</tr>
 </tbody>
 </table>
-</details><h2>Concepts in brief</h2><ul><li><strong>Intra-state supply:</strong> supplier and buyer are in the same state; tax is <strong>CGST + SGST</strong>, shared between the Centre and the State.</li><li><strong>Inter-state supply:</strong> the parties are in different states; tax is <strong>IGST</strong>.</li><li><strong>Return of goods:</strong> a sales return is recorded in a <strong>Credit Note</strong> and a purchase return in a <strong>Debit Note</strong>; the tax is reversed.</li><li><strong>Input tax credit</strong> is the tax paid on purchases, which is set off against the tax collected on sales.</li><li><strong>Audit trail</strong> is the record of every change made to vouchers and masters.</li></ul><div class="warning"><strong>Rule.</strong> Pass each transaction only through its own voucher: Purchase, Sales, Credit Note or Debit Note.</div><h2>Steps</h2><section class="step" id="p11-s1"><details open><summary data-title="Create the company and enable GST"><span class="num"><span>1</span></span><span>Create the company and enable GST</span></summary>
+</details><h2>Concepts in brief</h2><ul><li><strong>Intra-state supply:</strong> supplier and buyer are in the same state; tax is <strong>CGST + SGST</strong>, shared between the Centre and the State.</li><li><strong>Inter-state supply:</strong> the parties are in different states; tax is <strong>IGST</strong>.</li><li><strong>Return of goods:</strong> a sales return is recorded in a <strong>Credit Note</strong> and a purchase return in a <strong>Debit Note</strong>; the tax is reversed.</li><li><strong>Input tax credit</strong> is the tax paid on purchases, which is set off against the tax collected on sales.</li><li><strong>Audit trail</strong> is the record of every change made to vouchers and masters.</li></ul><div class="warning"><strong>Rule.</strong> Pass each transaction only through its own voucher: Purchase, Sales, Credit Note, Debit Note or Payment.</div><h2>Steps</h2><section class="step" id="p11-s1"><details open><summary data-title="Create the company and enable GST"><span class="num"><span>1</span></span><span>Create the company and enable GST</span></summary>
 <div class="stepbody"><ol type="1">
 <li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and create a company.</li>
 </ol>
@@ -295,7 +313,36 @@
 </table>
 <p>Set <strong>Type of supply</strong> = <strong>Goods</strong>.</p>
 <div class="see"><strong>You should see:</strong> four ledgers that carry the GST rate; Tally will add the tax ledgers by itself.
-</div><label class="done-row"><input type="checkbox" data-key="p11-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s5"><details open><summary data-title="Transaction 1: Purchase voucher (intra-state)"><span class="num"><span>5</span></span><span>Transaction 1: Purchase voucher (intra-state)</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p11-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s5"><details open><summary data-title="Create the capital, bank and rent ledgers"><span class="num"><span>5</span></span><span>Create the capital, bank and rent ledgers</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Opening balance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital A/c</td>
+<td>Capital Account</td>
+<td>5,00,000 Cr</td>
+</tr>
+<tr class="even">
+<td>HDFC Bank A/c</td>
+<td>Bank Accounts</td>
+<td>5,00,000 Dr</td>
+</tr>
+<tr class="odd">
+<td>Rent</td>
+<td>Indirect Expenses</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the opening balance of the bank at <strong>₹5,00,000</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s6"><details open><summary data-title="Transaction 1: Purchase voucher (intra-state)"><span class="num"><span>6</span></span><span>Transaction 1: Purchase voucher (intra-state)</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>F9</code> (<strong>Purchase</strong>), date 03-04-2025, <strong>Accounting Invoice</strong> mode (<code>Ctrl + H</code>). <strong>Supplier invoice no.</strong> <code>KS/101</code>.</li>
 <li><strong>Party A/c name:</strong> Kumar Suppliers. <strong>Ledger:</strong> Purchases, <strong>1,00,000</strong>.</li>
@@ -303,7 +350,7 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> CGST and SGST (not IGST) because Kumar Suppliers is in Tamil Nadu.
-</div><label class="done-row"><input type="checkbox" data-key="p11-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s6"><details open><summary data-title="Transaction 2: Purchase voucher (inter-state)"><span class="num"><span>6</span></span><span>Transaction 2: Purchase voucher (inter-state)</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p11-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s7"><details open><summary data-title="Transaction 2: Purchase voucher (inter-state)"><span class="num"><span>7</span></span><span>Transaction 2: Purchase voucher (inter-state)</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>F9</code>, date 06-04-2025, <strong>Accounting Invoice</strong> mode. <strong>Supplier invoice no.</strong> <code>DS/201</code>.</li>
 <li><strong>Party A/c name:</strong> Delhi Suppliers. <strong>Ledger:</strong> Purchases, <strong>50,000</strong>.</li>
@@ -311,7 +358,7 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> IGST of ₹9,000 because Delhi Suppliers is in another state.
-</div><label class="done-row"><input type="checkbox" data-key="p11-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s7"><details open><summary data-title="Transaction 3: Sales voucher (intra-state)"><span class="num"><span>7</span></span><span>Transaction 3: Sales voucher (intra-state)</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p11-s7" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s8"><details open><summary data-title="Transaction 3: Sales voucher (intra-state)"><span class="num"><span>8</span></span><span>Transaction 3: Sales voucher (intra-state)</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>F8</code> (<strong>Sales</strong>), date 10-04-2025, <strong>Accounting Invoice</strong> mode.</li>
 <li><strong>Party A/c name:</strong> Anand Stores. <strong>Ledger:</strong> Sales, <strong>1,50,000</strong>.</li>
@@ -319,7 +366,7 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> CGST and SGST of ₹13,500 each.
-</div><label class="done-row"><input type="checkbox" data-key="p11-s7" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s8"><details open><summary data-title="Transaction 4: Sales voucher (inter-state)"><span class="num"><span>8</span></span><span>Transaction 4: Sales voucher (inter-state)</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p11-s8" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s9"><details open><summary data-title="Transaction 4: Sales voucher (inter-state)"><span class="num"><span>9</span></span><span>Transaction 4: Sales voucher (inter-state)</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>F8</code>, date 12-04-2025, <strong>Accounting Invoice</strong> mode.</li>
 <li><strong>Party A/c name:</strong> Bangalore Traders. <strong>Ledger:</strong> Sales, <strong>1,00,000</strong>.</li>
@@ -327,7 +374,7 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> IGST of ₹18,000 because Bangalore Traders is in Karnataka.
-</div><label class="done-row"><input type="checkbox" data-key="p11-s8" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s9"><details open><summary data-title="Transaction 5: Credit Note (return of goods by a customer)"><span class="num"><span>9</span></span><span>Transaction 5: Credit Note (return of goods by a customer)</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p11-s9" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s10"><details open><summary data-title="Transaction 5: Credit Note (return of goods by a customer)"><span class="num"><span>10</span></span><span>Transaction 5: Credit Note (return of goods by a customer)</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>Ctrl + F8</code> (<strong>Credit Note</strong>), date 15-04-2025.</li>
 <li><strong>Party A/c name:</strong> Anand Stores. <strong>Ledger:</strong> Sales Return, <strong>10,000</strong>.</li>
@@ -336,7 +383,7 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> Anand Stores reduced to <strong>₹1,65,200 Dr</strong> (1,77,000 - 11,800).
-</div><label class="done-row"><input type="checkbox" data-key="p11-s9" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s10"><details open><summary data-title="Transaction 6: Debit Note (return of goods to a supplier)"><span class="num"><span>10</span></span><span>Transaction 6: Debit Note (return of goods to a supplier)</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p11-s10" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s11"><details open><summary data-title="Transaction 6: Debit Note (return of goods to a supplier)"><span class="num"><span>11</span></span><span>Transaction 6: Debit Note (return of goods to a supplier)</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>Ctrl + F9</code> (<strong>Debit Note</strong>), date 18-04-2025.</li>
 <li><strong>Party A/c name:</strong> Delhi Suppliers. <strong>Ledger:</strong> Purchase Return, <strong>5,000</strong>.</li>
@@ -345,7 +392,49 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> Delhi Suppliers reduced to <strong>₹53,100 Cr</strong> (59,000 - 5,900).
-</div><label class="done-row"><input type="checkbox" data-key="p11-s10" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s11"><details open><summary data-title="View the GST reports"><span class="num"><span>11</span></span><span>View the GST reports</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p11-s11" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s12"><details open><summary data-title="Transactions 7 to 9: Payment vouchers by cheque"><span class="num"><span>12</span></span><span>Transactions 7 to 9: Payment vouchers by cheque</span></summary>
+<div class="stepbody"><p>Press <code>F5</code> (<strong>Payment</strong>) for each payment. In the bank details set <strong>Transaction type</strong> = Cheque and enter the <strong>Instrument no.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Transaction</th>
+<th>Date</th>
+<th>Account</th>
+<th>Particulars</th>
+<th>Cheque no.</th>
+<th style="text-align: right;">Amount (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7</td>
+<td>20-04-2025</td>
+<td>HDFC Bank A/c</td>
+<td>Kumar Suppliers</td>
+<td>100101</td>
+<td style="text-align: right;">1,18,000</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>22-04-2025</td>
+<td>HDFC Bank A/c</td>
+<td>Delhi Suppliers</td>
+<td>100102</td>
+<td style="text-align: right;">53,100</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>25-04-2025</td>
+<td>HDFC Bank A/c</td>
+<td>Rent</td>
+<td>100103</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+</tbody>
+</table>
+<p>Accept each voucher with <code>Ctrl + A</code>.</p>
+<div class="see"><strong>You should see:</strong> a bank balance of <strong>₹3,13,900</strong> and <strong>9 vouchers</strong> in the Day Book.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s12" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s13"><details open><summary data-title="View the GST reports"><span class="num"><span>13</span></span><span>View the GST reports</span></summary>
 <div class="stepbody"><ol type="1">
 <li>Press <code>Alt + G</code>, type <strong>GSTR-1</strong> and press <code>Enter</code> (or use <strong>Display More Reports -&gt; Statutory Reports -&gt; GST</strong>). Set the period 01-04-2025 to 30-04-2025.</li>
 <li>Press <code>Enter</code> on a section such as <strong>B2B Invoices</strong> or <strong>Credit/Debit Notes</strong> to see the vouchers. Then open <strong>GSTR-3B</strong>.</li>
@@ -452,7 +541,7 @@
 <p>IGST credit is first used against the IGST liability. The layout of the reports differs slightly between releases.</p>
 </div>
 <div class="see"><strong>You should see:</strong> a net GST payable of <strong>₹17,100</strong>.
-</div><label class="done-row"><input type="checkbox" data-key="p11-s11" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s12"><details open><summary data-title="Audit trail: enable the Edit Log and view the changes"><span class="num"><span>12</span></span><span>Audit trail: enable the Edit Log and view the changes</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p11-s13" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s14"><details open><summary data-title="Audit trail: enable the Edit Log and view the changes"><span class="num"><span>14</span></span><span>Audit trail: enable the Edit Log and view the changes</span></summary>
 <div class="stepbody"><ol type="1">
 <li>Press <code>Alt + K</code> (<strong>Company</strong>) -&gt; <strong>Alter</strong>. Press <code>F12</code> (<strong>Configure</strong>), enable <strong>Set Edit Log Applicability</strong>, then set <strong>Enable Edit Log</strong> = <strong>Yes</strong> and save.</li>
 <li>Open the Day Book, open <strong>Transaction 3</strong> (Sales, 10-04-2025) and add the narration <code>Audit check</code>. Save with <code>Ctrl + A</code>. Do not change any amount.</li>
@@ -488,11 +577,12 @@
 <p>The Edit Log is the audit trail of Tally. It records the creation, alteration and deletion of vouchers and masters. Changes made after you enable it are recorded.</p>
 </div>
 <div class="see"><strong>You should see:</strong> two versions of the voucher with the narration as the only difference.
-</div><label class="done-row"><input type="checkbox" data-key="p11-s12" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 11.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p11-c-0" id="p11-c-0"><label for="p11-c-0">GST is enabled with the GSTIN of the company.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s14" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 11.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p11-c-0" id="p11-c-0"><label for="p11-c-0">GST is enabled with the GSTIN of the company.
 </label></li><li><input type="checkbox" data-key="p11-c-1" id="p11-c-1"><label for="p11-c-1">Intra-state vouchers show CGST and SGST; inter-state vouchers show IGST.
-</label></li><li><input type="checkbox" data-key="p11-c-2" id="p11-c-2"><label for="p11-c-2">Anand Stores is ₹1,65,200 Dr, Bangalore Traders ₹1,18,000 Dr, Kumar Suppliers ₹1,18,000 Cr and Delhi Suppliers ₹53,100 Cr.
-</label></li><li><input type="checkbox" data-key="p11-c-3" id="p11-c-3"><label for="p11-c-3">Net GST payable in the GST reports is ₹17,100.
-</label></li><li><input type="checkbox" data-key="p11-c-4" id="p11-c-4"><label for="p11-c-4">The Edit Log shows the altered voucher.
+</label></li><li><input type="checkbox" data-key="p11-c-2" id="p11-c-2"><label for="p11-c-2">All nine transactions are passed; the Day Book shows 9 vouchers and the bank balance is ₹3,13,900.
+</label></li><li><input type="checkbox" data-key="p11-c-3" id="p11-c-3"><label for="p11-c-3">Anand Stores is ₹1,65,200 Dr and Bangalore Traders ₹1,18,000 Dr; both suppliers are settled.
+</label></li><li><input type="checkbox" data-key="p11-c-4" id="p11-c-4"><label for="p11-c-4">Net GST payable in the GST reports is ₹17,100.
+</label></li><li><input type="checkbox" data-key="p11-c-5" id="p11-c-5"><label for="p11-c-5">The Edit Log shows the altered voucher.
 </label></li></ul></div>
 <p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
 <nav class="pager" id="pager" aria-label="Previous and next program"></nav>
