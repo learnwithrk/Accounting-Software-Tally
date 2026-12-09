@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Program 11: Enabling GST | Tally Prime Lab</title>
+<meta name="description" content="Intra-state and inter-state supplies, return of goods, GST reports and audit trail.">
+<link rel="stylesheet" href="style.css">
+<script src="programs.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body data-program="11">
+<main>
+<h1>Program 11: Enabling GST</h1>
+<p class="lead">Intra-state and inter-state supplies, return of goods, GST reports and audit trail.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">GST</span><span class="chip">About 75 min</span></div>
+<noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Enable GST and enter the GST details of the company.</li><li>Record intra-state and inter-state purchases and sales and see CGST, SGST and IGST.</li><li>Record returns of goods with a Credit Note and a Debit Note.</li><li>View the GST reports and the audit trail.</li></ol></div><h2>Case study</h2><p>Mayura Traders, a trader in Chennai, Tamil Nadu, is registered under GST as a regular dealer. GST on its goods is 18% (CGST 9% plus SGST 9% within the state, or IGST 18% between states). The transactions of April 2025 are given below. The numbering follows the full list of transactions of the case study. Enable GST, pass the transactions and prepare the GST reports.</p><details class="case"><summary>GST transactions of April 2025 (tap to open)</summary><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>03-Apr-2025</td>
+<td>Purchase</td>
+<td>Intra-state purchase from Kumar Suppliers (Tamil Nadu): ₹1,00,000 plus CGST ₹9,000 and SGST ₹9,000 (₹1,18,000).</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>06-Apr-2025</td>
+<td>Purchase</td>
+<td>Inter-state purchase from Delhi Suppliers (Delhi): ₹50,000 plus IGST ₹9,000 (₹59,000).</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>10-Apr-2025</td>
+<td>Sales</td>
+<td>Intra-state sale to Anand Stores (Tamil Nadu): ₹1,50,000 plus CGST ₹13,500 and SGST ₹13,500 (₹1,77,000).</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>12-Apr-2025</td>
+<td>Sales</td>
+<td>Inter-state sale to Bangalore Traders (Karnataka): ₹1,00,000 plus IGST ₹18,000 (₹1,18,000).</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>15-Apr-2025</td>
+<td>Credit Note</td>
+<td>Anand Stores returned goods worth ₹10,000 plus CGST ₹900 and SGST ₹900 (₹11,800).</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>18-Apr-2025</td>
+<td>Debit Note</td>
+<td>Goods worth ₹5,000 plus IGST ₹900 (₹5,900) returned to Delhi Suppliers.</td>
+</tr>
+</tbody>
+</table>
+</details><h2>Concepts in brief</h2><ul><li><strong>Intra-state supply:</strong> supplier and buyer are in the same state; tax is <strong>CGST + SGST</strong>, shared between the Centre and the State.</li><li><strong>Inter-state supply:</strong> the parties are in different states; tax is <strong>IGST</strong>.</li><li><strong>Return of goods:</strong> a sales return is recorded in a <strong>Credit Note</strong> and a purchase return in a <strong>Debit Note</strong>; the tax is reversed.</li><li><strong>Input tax credit</strong> is the tax paid on purchases, which is set off against the tax collected on sales.</li><li><strong>Audit trail</strong> is the record of every change made to vouchers and masters.</li></ul><div class="warning"><strong>Rule.</strong> Pass each transaction only through its own voucher: Purchase, Sales, Credit Note or Debit Note.</div><h2>Steps</h2><section class="step" id="p11-s1"><details open><summary data-title="Create the company and enable GST"><span class="num"><span>1</span></span><span>Create the company and enable GST</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and create a company.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>Mayura Traders (GST)</td>
+</tr>
+<tr class="even">
+<td><strong>State</strong></td>
+<td>Tamil Nadu</td>
+</tr>
+<tr class="odd">
+<td><strong>Financial year beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="even">
+<td><strong>Books beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="odd">
+<td><strong>Maintain</strong></td>
+<td>Accounts Only</td>
+</tr>
+<tr class="even">
+<td><strong>Base currency symbol</strong></td>
+<td>₹</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Press <code>Ctrl + A</code> to accept. Press <code>F11</code> (<strong>Features</strong>) -&gt; <strong>Statutory &amp; Taxation</strong> and set <strong>Enable Goods and Services Tax (GST)</strong> = <strong>Yes</strong>, then <strong>Set/alter GST details</strong> = <strong>Yes</strong>.</li>
+<li>In the GST details enter:</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>State</td>
+<td>Tamil Nadu</td>
+</tr>
+<tr class="even">
+<td>Registration type</td>
+<td>Regular</td>
+</tr>
+<tr class="odd">
+<td>GSTIN/UIN</td>
+<td>33AAAFM1234P1ZE</td>
+</tr>
+<tr class="even">
+<td>Applicable from</td>
+<td>01-04-2025</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li>Press <code>Ctrl + A</code> to save, then press <code>F2</code> and set the period 01-04-2025 to 30-04-2025.</li>
+</ol>
+<div class="note">
+<p>The GSTINs in this manual have a valid format and check digit but are sample numbers. If your release rejects one, use a test GSTIN given by your instructor.</p>
+</div>
+<div class="see"><strong>You should see:</strong> GST enabled for <strong>Mayura Traders (GST)</strong> with the GSTIN entered.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s2"><details open><summary data-title="Create the GST ledgers"><span class="num"><span>2</span></span><span>Create the GST ledgers</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>. Create each ledger under <strong>Duties &amp; Taxes</strong> with <strong>Type of duty/tax</strong> = <strong>GST</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Tax type</th>
+<th style="text-align: right;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input CGST</td>
+<td>Central Tax</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="even">
+<td>Input SGST</td>
+<td>State Tax</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="odd">
+<td>Input IGST</td>
+<td>Integrated Tax</td>
+<td style="text-align: right;">18%</td>
+</tr>
+<tr class="even">
+<td>Output CGST</td>
+<td>Central Tax</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="odd">
+<td>Output SGST</td>
+<td>State Tax</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="even">
+<td>Output IGST</td>
+<td>Integrated Tax</td>
+<td style="text-align: right;">18%</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> six GST ledgers under Duties &amp; Taxes.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s3"><details open><summary data-title="Create the party ledgers with their state and GSTIN"><span class="num"><span>3</span></span><span>Create the party ledgers with their state and GSTIN</span></summary>
+<div class="stepbody"><p>Create each ledger, set <strong>Set/alter GST details</strong> = <strong>Yes</strong> and enter the registration details.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Registration type</th>
+<th>State</th>
+<th>GSTIN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kumar Suppliers</td>
+<td>Sundry Creditors</td>
+<td>Regular</td>
+<td>Tamil Nadu</td>
+<td>33AAAFK2345Q1Z8</td>
+</tr>
+<tr class="even">
+<td>Delhi Suppliers</td>
+<td>Sundry Creditors</td>
+<td>Regular</td>
+<td>Delhi</td>
+<td>07AAAFD5678T1ZM</td>
+</tr>
+<tr class="odd">
+<td>Anand Stores</td>
+<td>Sundry Debtors</td>
+<td>Regular</td>
+<td>Tamil Nadu</td>
+<td>33AAAFA3456R1ZA</td>
+</tr>
+<tr class="even">
+<td>Bangalore Traders</td>
+<td>Sundry Debtors</td>
+<td>Regular</td>
+<td>Karnataka</td>
+<td>29AAAFB4567S1ZQ</td>
+</tr>
+</tbody>
+</table>
+<div class="tip">
+<p><strong>Intra-state or inter-state?</strong> Tally compares the state of the party with the state of your company. The same state gives CGST and SGST; a different state gives IGST.</p>
+</div>
+<div class="see"><strong>You should see:</strong> each party with its own state; the state decides the type of tax.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s4"><details open><summary data-title="Create the purchase, sales and return ledgers with GST details"><span class="num"><span>4</span></span><span>Create the purchase, sales and return ledgers with GST details</span></summary>
+<div class="stepbody"><p>Create each ledger, set <strong>Is GST applicable</strong> = <strong>Applicable</strong>, then <strong>Set/alter GST details</strong> and enter:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>HSN</th>
+<th>Taxability</th>
+<th>Tax rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Purchases</td>
+<td>Purchase Accounts</td>
+<td>8539</td>
+<td>Taxable</td>
+<td>IGST 18% (CGST 9% + SGST 9%)</td>
+</tr>
+<tr class="even">
+<td>Sales</td>
+<td>Sales Accounts</td>
+<td>8539</td>
+<td>Taxable</td>
+<td>IGST 18% (CGST 9% + SGST 9%)</td>
+</tr>
+<tr class="odd">
+<td>Purchase Return</td>
+<td>Purchase Accounts</td>
+<td>8539</td>
+<td>Taxable</td>
+<td>IGST 18% (CGST 9% + SGST 9%)</td>
+</tr>
+<tr class="even">
+<td>Sales Return</td>
+<td>Sales Accounts</td>
+<td>8539</td>
+<td>Taxable</td>
+<td>IGST 18% (CGST 9% + SGST 9%)</td>
+</tr>
+</tbody>
+</table>
+<p>Set <strong>Type of supply</strong> = <strong>Goods</strong>.</p>
+<div class="see"><strong>You should see:</strong> four ledgers that carry the GST rate; Tally will add the tax ledgers by itself.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s5"><details open><summary data-title="Transaction 1: Purchase voucher (intra-state)"><span class="num"><span>5</span></span><span>Transaction 1: Purchase voucher (intra-state)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F9</code> (<strong>Purchase</strong>), date 03-04-2025, <strong>Accounting Invoice</strong> mode (<code>Ctrl + H</code>). <strong>Supplier invoice no.</strong> <code>KS/101</code>.</li>
+<li><strong>Party A/c name:</strong> Kumar Suppliers. <strong>Ledger:</strong> Purchases, <strong>1,00,000</strong>.</li>
+<li>Tally adds <strong>Input CGST 9,000</strong> and <strong>Input SGST 9,000</strong>. Invoice total <strong>₹1,18,000</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> CGST and SGST (not IGST) because Kumar Suppliers is in Tamil Nadu.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s6"><details open><summary data-title="Transaction 2: Purchase voucher (inter-state)"><span class="num"><span>6</span></span><span>Transaction 2: Purchase voucher (inter-state)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F9</code>, date 06-04-2025, <strong>Accounting Invoice</strong> mode. <strong>Supplier invoice no.</strong> <code>DS/201</code>.</li>
+<li><strong>Party A/c name:</strong> Delhi Suppliers. <strong>Ledger:</strong> Purchases, <strong>50,000</strong>.</li>
+<li>Tally adds <strong>Input IGST 9,000</strong>. Invoice total <strong>₹59,000</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> IGST of ₹9,000 because Delhi Suppliers is in another state.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s7"><details open><summary data-title="Transaction 3: Sales voucher (intra-state)"><span class="num"><span>7</span></span><span>Transaction 3: Sales voucher (intra-state)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F8</code> (<strong>Sales</strong>), date 10-04-2025, <strong>Accounting Invoice</strong> mode.</li>
+<li><strong>Party A/c name:</strong> Anand Stores. <strong>Ledger:</strong> Sales, <strong>1,50,000</strong>.</li>
+<li>Tally adds <strong>Output CGST 13,500</strong> and <strong>Output SGST 13,500</strong>. Invoice total <strong>₹1,77,000</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> CGST and SGST of ₹13,500 each.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s7" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s8"><details open><summary data-title="Transaction 4: Sales voucher (inter-state)"><span class="num"><span>8</span></span><span>Transaction 4: Sales voucher (inter-state)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F8</code>, date 12-04-2025, <strong>Accounting Invoice</strong> mode.</li>
+<li><strong>Party A/c name:</strong> Bangalore Traders. <strong>Ledger:</strong> Sales, <strong>1,00,000</strong>.</li>
+<li>Tally adds <strong>Output IGST 18,000</strong>. Invoice total <strong>₹1,18,000</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> IGST of ₹18,000 because Bangalore Traders is in Karnataka.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s8" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s9"><details open><summary data-title="Transaction 5: Credit Note (return of goods by a customer)"><span class="num"><span>9</span></span><span>Transaction 5: Credit Note (return of goods by a customer)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>Ctrl + F8</code> (<strong>Credit Note</strong>), date 15-04-2025.</li>
+<li><strong>Party A/c name:</strong> Anand Stores. <strong>Ledger:</strong> Sales Return, <strong>10,000</strong>.</li>
+<li>Tally adds <strong>Output CGST 900</strong> and <strong>Output SGST 900</strong>. Total <strong>₹11,800</strong>.</li>
+<li>If Tally asks for the original invoice, enter the sales invoice number and date 10-04-2025, and choose the reason <strong>Sales Return</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Anand Stores reduced to <strong>₹1,65,200 Dr</strong> (1,77,000 - 11,800).
+</div><label class="done-row"><input type="checkbox" data-key="p11-s9" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s10"><details open><summary data-title="Transaction 6: Debit Note (return of goods to a supplier)"><span class="num"><span>10</span></span><span>Transaction 6: Debit Note (return of goods to a supplier)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>Ctrl + F9</code> (<strong>Debit Note</strong>), date 18-04-2025.</li>
+<li><strong>Party A/c name:</strong> Delhi Suppliers. <strong>Ledger:</strong> Purchase Return, <strong>5,000</strong>.</li>
+<li>Tally adds <strong>Input IGST 900</strong>. Total <strong>₹5,900</strong>.</li>
+<li>If Tally asks for the original invoice, enter <code>DS/201</code> and date 06-04-2025, and choose the reason <strong>Purchase Return</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Delhi Suppliers reduced to <strong>₹53,100 Cr</strong> (59,000 - 5,900).
+</div><label class="done-row"><input type="checkbox" data-key="p11-s10" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s11"><details open><summary data-title="View the GST reports"><span class="num"><span>11</span></span><span>View the GST reports</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + G</code>, type <strong>GSTR-1</strong> and press <code>Enter</code> (or use <strong>Display More Reports -&gt; Statutory Reports -&gt; GST</strong>). Set the period 01-04-2025 to 30-04-2025.</li>
+<li>Press <code>Enter</code> on a section such as <strong>B2B Invoices</strong> or <strong>Credit/Debit Notes</strong> to see the vouchers. Then open <strong>GSTR-3B</strong>.</li>
+</ol>
+<p><strong>GSTR-1: outward supplies</strong></p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Party</th>
+<th>Supply</th>
+<th style="text-align: right;">Taxable value (₹)</th>
+<th style="text-align: right;">CGST (₹)</th>
+<th style="text-align: right;">SGST (₹)</th>
+<th style="text-align: right;">IGST (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anand Stores</td>
+<td>Intra-state sale</td>
+<td style="text-align: right;">1,50,000</td>
+<td style="text-align: right;">13,500</td>
+<td style="text-align: right;">13,500</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td>Bangalore Traders</td>
+<td>Inter-state sale</td>
+<td style="text-align: right;">1,00,000</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">18,000</td>
+</tr>
+<tr class="odd">
+<td>Anand Stores</td>
+<td>Credit note (return)</td>
+<td style="text-align: right;">(10,000)</td>
+<td style="text-align: right;">(900)</td>
+<td style="text-align: right;">(900)</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td><strong>Net outward</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>2,40,000</strong></td>
+<td style="text-align: right;"><strong>12,600</strong></td>
+<td style="text-align: right;"><strong>12,600</strong></td>
+<td style="text-align: right;"><strong>18,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>GSTR-3B: tax liability and input tax credit</strong></p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th style="text-align: right;">Taxable value (₹)</th>
+<th style="text-align: right;">CGST (₹)</th>
+<th style="text-align: right;">SGST (₹)</th>
+<th style="text-align: right;">IGST (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Outward supplies (net)</td>
+<td style="text-align: right;">2,40,000</td>
+<td style="text-align: right;">12,600</td>
+<td style="text-align: right;">12,600</td>
+<td style="text-align: right;">18,000</td>
+</tr>
+<tr class="even">
+<td>Input tax credit (net of debit note)</td>
+<td style="text-align: right;">1,45,000</td>
+<td style="text-align: right;">9,000</td>
+<td style="text-align: right;">9,000</td>
+<td style="text-align: right;">8,100</td>
+</tr>
+<tr class="odd">
+<td><strong>Tax payable</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>3,600</strong></td>
+<td style="text-align: right;"><strong>3,600</strong></td>
+<td style="text-align: right;"><strong>9,900</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Total GST payable = 3,600 + 3,600 + 9,900 = <strong>₹17,100</strong> (output tax ₹43,200 less input tax ₹26,100).</p>
+<div class="note">
+<p>IGST credit is first used against the IGST liability. The layout of the reports differs slightly between releases.</p>
+</div>
+<div class="see"><strong>You should see:</strong> a net GST payable of <strong>₹17,100</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s11" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p11-s12"><details open><summary data-title="Audit trail: enable the Edit Log and view the changes"><span class="num"><span>12</span></span><span>Audit trail: enable the Edit Log and view the changes</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + K</code> (<strong>Company</strong>) -&gt; <strong>Alter</strong>. Press <code>F12</code> (<strong>Configure</strong>), enable <strong>Set Edit Log Applicability</strong>, then set <strong>Enable Edit Log</strong> = <strong>Yes</strong> and save.</li>
+<li>Open the Day Book, open <strong>Transaction 3</strong> (Sales, 10-04-2025) and add the narration <code>Audit check</code>. Save with <code>Ctrl + A</code>. Do not change any amount.</li>
+<li>Open the voucher again and press <code>Alt + E</code> (<strong>Edit Log</strong>), or open the <strong>Edit Log</strong> report from the Company menu.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What the Edit Log shows</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Activity</td>
+<td>Altered (and Created)</td>
+</tr>
+<tr class="even">
+<td>User and date and time</td>
+<td>The login name and the time of the change</td>
+</tr>
+<tr class="odd">
+<td>Before and after</td>
+<td>Narration blank and then <code>Audit check</code>; amounts unchanged</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>The Edit Log is the audit trail of Tally. It records the creation, alteration and deletion of vouchers and masters. Changes made after you enable it are recorded.</p>
+</div>
+<div class="see"><strong>You should see:</strong> two versions of the voucher with the narration as the only difference.
+</div><label class="done-row"><input type="checkbox" data-key="p11-s12" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 11.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p11-c-0" id="p11-c-0"><label for="p11-c-0">GST is enabled with the GSTIN of the company.
+</label></li><li><input type="checkbox" data-key="p11-c-1" id="p11-c-1"><label for="p11-c-1">Intra-state vouchers show CGST and SGST; inter-state vouchers show IGST.
+</label></li><li><input type="checkbox" data-key="p11-c-2" id="p11-c-2"><label for="p11-c-2">Anand Stores is ₹1,65,200 Dr, Bangalore Traders ₹1,18,000 Dr, Kumar Suppliers ₹1,18,000 Cr and Delhi Suppliers ₹53,100 Cr.
+</label></li><li><input type="checkbox" data-key="p11-c-3" id="p11-c-3"><label for="p11-c-3">Net GST payable in the GST reports is ₹17,100.
+</label></li><li><input type="checkbox" data-key="p11-c-4" id="p11-c-4"><label for="p11-c-4">The Edit Log shows the altered voucher.
+</label></li></ul></div>
+<p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
+<nav class="pager" id="pager" aria-label="Previous and next program"></nav>
+</main>
+<footer>Tally Prime practical manual</footer>
+</body>
+</html>
