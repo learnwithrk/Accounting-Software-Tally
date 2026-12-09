@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Program 12: Cheque Printing | Tally Prime Lab</title>
-<meta name="description" content="Cheque details, cheque book, printing and the bank book.">
+<meta name="description" content="Cheque details, cheque book and printing, with the GST transactions of the case study.">
 <link rel="stylesheet" href="style.css">
 <script src="programs.js"></script>
 <script src="script.js" defer></script>
@@ -13,10 +13,10 @@
 <body data-program="12">
 <main>
 <h1>Program 12: Cheque Printing</h1>
-<p class="lead">Cheque details, cheque book, printing and the bank book.</p>
-<div class="meta"><span class="chip">Tally Prime</span><span class="chip">Banking</span><span class="chip">About 45 min</span></div>
+<p class="lead">Cheque details, cheque book and printing, with the GST transactions of the case study.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">Banking</span><span class="chip">About 90 min</span></div>
 <noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
-<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Enable cheque printing for a bank ledger and enter its cheque book details.</li><li>Enter cheque number, date and the name on the cheque in a payment voucher.</li><li>Print cheques with the payee, the amount in words and the crossing.</li><li>Check the cheque payments in the bank book.</li></ol></div><h2>Case study</h2><p>Mayura Traders pays its suppliers and its landlord by cheque drawn on HDFC Bank. The opening bank balance on 1 April 2025 is ₹5,00,000 and the cheque book runs from number 100101 to 100125. The three cheque payments of April 2025 are given below. The numbering follows the full list of transactions of the case study. Set up cheque printing, pass the payments and print the cheques.</p><details class="case"><summary>Cheque payments of April 2025 (tap to open)</summary><table>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Enable GST and pass intra-state and inter-state purchases and sales with their returns.</li><li>Enable cheque printing for a bank ledger and enter its cheque book details.</li><li>Enter the cheque number, date and name on the cheque in a payment voucher.</li><li>Print the cheques and check the bank book.</li></ol></div><h2>Case study</h2><p>Mayura Traders, a trader in Chennai, Tamil Nadu, is registered under GST as a regular dealer and pays its suppliers and its landlord by cheque drawn on HDFC Bank. GST on its goods is 18%. The opening bank balance on 1 April 2025 is ₹5,00,000 and the cheque book runs from number 100101 to 100125. The nine transactions of April 2025 are given below. Pass all the transactions and print the three cheques.</p><details class="case"><summary>Transactions of April 2025 (tap to open)</summary><table>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -32,6 +32,42 @@
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td>1</td>
+<td>03-Apr-2025</td>
+<td>Purchase</td>
+<td>Intra-state purchase from Kumar Suppliers (Tamil Nadu): ₹1,00,000 plus CGST ₹9,000 and SGST ₹9,000 (₹1,18,000).</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>06-Apr-2025</td>
+<td>Purchase</td>
+<td>Inter-state purchase from Delhi Suppliers (Delhi): ₹50,000 plus IGST ₹9,000 (₹59,000).</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>10-Apr-2025</td>
+<td>Sales</td>
+<td>Intra-state sale to Anand Stores (Tamil Nadu): ₹1,50,000 plus CGST ₹13,500 and SGST ₹13,500 (₹1,77,000).</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>12-Apr-2025</td>
+<td>Sales</td>
+<td>Inter-state sale to Bangalore Traders (Karnataka): ₹1,00,000 plus IGST ₹18,000 (₹1,18,000).</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>15-Apr-2025</td>
+<td>Credit Note</td>
+<td>Anand Stores returned goods worth ₹10,000 plus CGST ₹900 and SGST ₹900 (₹11,800).</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>18-Apr-2025</td>
+<td>Debit Note</td>
+<td>Goods worth ₹5,000 plus IGST ₹900 (₹5,900) returned to Delhi Suppliers.</td>
+</tr>
 <tr class="odd">
 <td>7</td>
 <td>20-Apr-2025</td>
@@ -52,7 +88,7 @@
 </tr>
 </tbody>
 </table>
-</details><h2>Concepts in brief</h2><ul><li><strong>Cheque printing</strong> prints the payee, date, amount in words and amount on the bank's own cheque leaf using the details of a payment voucher.</li><li>The <strong>cheque book</strong> details give the range of cheque numbers; each cheque used is tied to a voucher.</li><li><strong>Account payee</strong> crossing means the money can be credited only to the account of the payee.</li><li>The <strong>favouring name</strong> is the name printed on the cheque; it can differ from the ledger name.</li></ul><div class="warning"><strong>Rule.</strong> Pass each payment only through a Payment voucher with its cheque number, and print the cheque from that voucher.</div><h2>Steps</h2><section class="step" id="p12-s1"><details open><summary data-title="Create the company and the ledgers"><span class="num"><span>1</span></span><span>Create the company and the ledgers</span></summary>
+</details><h2>Concepts in brief</h2><ul><li><strong>Cheque printing</strong> prints the payee, date, amount in words and amount on the bank's own cheque leaf using the details of a payment voucher.</li><li>The <strong>cheque book</strong> details give the range of cheque numbers; each cheque used is tied to a voucher.</li><li><strong>Account payee</strong> crossing means the money can be credited only to the account of the payee.</li><li>The <strong>favouring name</strong> is the name printed on the cheque; it can differ from the ledger name.</li><li>Intra-state supplies carry <strong>CGST + SGST</strong>, inter-state supplies carry <strong>IGST</strong>, and returns are recorded in a <strong>Credit Note</strong> or a <strong>Debit Note</strong>.</li></ul><div class="warning"><strong>Rule.</strong> Pass each transaction only through its own voucher. Each payment is a Payment voucher with its cheque number, and the cheque is printed from that voucher.</div><h2>Steps</h2><section class="step" id="p12-s1"><details open><summary data-title="Create the company and enable GST"><span class="num"><span>1</span></span><span>Create the company and enable GST</span></summary>
 <div class="stepbody"><ol type="1">
 <li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and create a company.</li>
 </ol>
@@ -66,25 +102,219 @@
 <tbody>
 <tr class="odd">
 <td><strong>Name</strong></td>
-<td>Mayura Traders (Cheque)</td>
+<td>Mayura Traders (GST and Cheque)</td>
 </tr>
 <tr class="even">
+<td><strong>State</strong></td>
+<td>Tamil Nadu</td>
+</tr>
+<tr class="odd">
 <td><strong>Financial year beginning from</strong></td>
 <td>01-04-2025</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Books beginning from</strong></td>
 <td>01-04-2025</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Maintain</strong></td>
 <td>Accounts Only</td>
+</tr>
+<tr class="even">
+<td><strong>Base currency symbol</strong></td>
+<td>₹</td>
 </tr>
 </tbody>
 </table>
 <ol start="2" type="1">
-<li>Create these ledgers (<code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>):</li>
+<li>Press <code>Ctrl + A</code> to accept. Press <code>F11</code> (<strong>Features</strong>) -&gt; <strong>Statutory &amp; Taxation</strong> and set <strong>Enable Goods and Services Tax (GST)</strong> = <strong>Yes</strong>, then <strong>Set/alter GST details</strong> = <strong>Yes</strong>.</li>
+<li>In the GST details enter:</li>
 </ol>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>State</td>
+<td>Tamil Nadu</td>
+</tr>
+<tr class="even">
+<td>Registration type</td>
+<td>Regular</td>
+</tr>
+<tr class="odd">
+<td>GSTIN/UIN</td>
+<td>33AAAFM1234P1ZE</td>
+</tr>
+<tr class="even">
+<td>Applicable from</td>
+<td>01-04-2025</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li>Press <code>Ctrl + A</code> to save, then press <code>F2</code> and set the period 01-04-2025 to 30-04-2025.</li>
+</ol>
+<div class="note">
+<p>The GSTINs in this manual have a valid format and check digit but are sample numbers. If your release rejects one, use a test GSTIN given by your instructor.</p>
+</div>
+<div class="see"><strong>You should see:</strong> GST enabled for <strong>Mayura Traders (GST and Cheque)</strong> with the GSTIN entered.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s2"><details open><summary data-title="Create the GST ledgers"><span class="num"><span>2</span></span><span>Create the GST ledgers</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>. Create each ledger under <strong>Duties &amp; Taxes</strong> with <strong>Type of duty/tax</strong> = <strong>GST</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Tax type</th>
+<th style="text-align: right;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input CGST</td>
+<td>Central Tax</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="even">
+<td>Input SGST</td>
+<td>State Tax</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="odd">
+<td>Input IGST</td>
+<td>Integrated Tax</td>
+<td style="text-align: right;">18%</td>
+</tr>
+<tr class="even">
+<td>Output CGST</td>
+<td>Central Tax</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="odd">
+<td>Output SGST</td>
+<td>State Tax</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="even">
+<td>Output IGST</td>
+<td>Integrated Tax</td>
+<td style="text-align: right;">18%</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> six GST ledgers under Duties &amp; Taxes.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s3"><details open><summary data-title="Create the party ledgers with their state and GSTIN"><span class="num"><span>3</span></span><span>Create the party ledgers with their state and GSTIN</span></summary>
+<div class="stepbody"><p>Create each ledger, set <strong>Set/alter GST details</strong> = <strong>Yes</strong> and enter the registration details.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Registration type</th>
+<th>State</th>
+<th>GSTIN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kumar Suppliers</td>
+<td>Sundry Creditors</td>
+<td>Regular</td>
+<td>Tamil Nadu</td>
+<td>33AAAFK2345Q1Z8</td>
+</tr>
+<tr class="even">
+<td>Delhi Suppliers</td>
+<td>Sundry Creditors</td>
+<td>Regular</td>
+<td>Delhi</td>
+<td>07AAAFD5678T1ZM</td>
+</tr>
+<tr class="odd">
+<td>Anand Stores</td>
+<td>Sundry Debtors</td>
+<td>Regular</td>
+<td>Tamil Nadu</td>
+<td>33AAAFA3456R1ZA</td>
+</tr>
+<tr class="even">
+<td>Bangalore Traders</td>
+<td>Sundry Debtors</td>
+<td>Regular</td>
+<td>Karnataka</td>
+<td>29AAAFB4567S1ZQ</td>
+</tr>
+</tbody>
+</table>
+<div class="tip">
+<p><strong>Intra-state or inter-state?</strong> Tally compares the state of the party with the state of your company. The same state gives CGST and SGST; a different state gives IGST.</p>
+</div>
+<div class="see"><strong>You should see:</strong> each party with its own state; the state decides the type of tax.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s4"><details open><summary data-title="Create the purchase, sales and return ledgers with GST details"><span class="num"><span>4</span></span><span>Create the purchase, sales and return ledgers with GST details</span></summary>
+<div class="stepbody"><p>Create each ledger, set <strong>Is GST applicable</strong> = <strong>Applicable</strong>, then <strong>Set/alter GST details</strong> and enter:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>HSN</th>
+<th>Taxability</th>
+<th>Tax rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Purchases</td>
+<td>Purchase Accounts</td>
+<td>8539</td>
+<td>Taxable</td>
+<td>IGST 18% (CGST 9% + SGST 9%)</td>
+</tr>
+<tr class="even">
+<td>Sales</td>
+<td>Sales Accounts</td>
+<td>8539</td>
+<td>Taxable</td>
+<td>IGST 18% (CGST 9% + SGST 9%)</td>
+</tr>
+<tr class="odd">
+<td>Purchase Return</td>
+<td>Purchase Accounts</td>
+<td>8539</td>
+<td>Taxable</td>
+<td>IGST 18% (CGST 9% + SGST 9%)</td>
+</tr>
+<tr class="even">
+<td>Sales Return</td>
+<td>Sales Accounts</td>
+<td>8539</td>
+<td>Taxable</td>
+<td>IGST 18% (CGST 9% + SGST 9%)</td>
+</tr>
+</tbody>
+</table>
+<p>Set <strong>Type of supply</strong> = <strong>Goods</strong>.</p>
+<div class="see"><strong>You should see:</strong> four ledgers that carry the GST rate; Tally will add the tax ledgers by itself.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s5"><details open><summary data-title="Create the capital, bank and rent ledgers"><span class="num"><span>5</span></span><span>Create the capital, bank and rent ledgers</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>.</p>
 <table>
 <thead>
 <tr class="header">
@@ -105,16 +335,6 @@
 <td>5,00,000 Dr</td>
 </tr>
 <tr class="odd">
-<td>Kumar Suppliers</td>
-<td>Sundry Creditors</td>
-<td>None</td>
-</tr>
-<tr class="even">
-<td>Delhi Suppliers</td>
-<td>Sundry Creditors</td>
-<td>None</td>
-</tr>
-<tr class="odd">
 <td>Rent</td>
 <td>Indirect Expenses</td>
 <td>None</td>
@@ -122,7 +342,7 @@
 </tbody>
 </table>
 <div class="see"><strong>You should see:</strong> the opening balance of the bank at <strong>₹5,00,000</strong>.
-</div><label class="done-row"><input type="checkbox" data-key="p12-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s2"><details open><summary data-title="Enable cheque printing and enter the cheque details of the bank"><span class="num"><span>2</span></span><span>Enable cheque printing and enter the cheque details of the bank</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p12-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s6"><details open><summary data-title="Enable cheque printing and enter the cheque details of the bank"><span class="num"><span>6</span></span><span>Enable cheque printing and enter the cheque details of the bank</span></summary>
 <div class="stepbody"><ol type="1">
 <li>Open the ledger <strong>HDFC Bank A/c</strong> in alter mode (<code>Alt + G</code> -&gt; <strong>Alter Master</strong> -&gt; <strong>Ledger</strong>).</li>
 <li>Set <strong>Enable cheque printing</strong> = <strong>Yes</strong> and <strong>Set/alter cheque printing configuration</strong> = <strong>Yes</strong>.</li>
@@ -166,7 +386,57 @@
 <p>The names of these options differ slightly between Tally releases. The aim is to tell Tally which bank, which cheque layout and which cheque numbers to use.</p>
 </div>
 <div class="see"><strong>You should see:</strong> cheque printing enabled for <strong>HDFC Bank A/c</strong> with the cheque book 100101 to 100125.
-</div><label class="done-row"><input type="checkbox" data-key="p12-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s3"><details open><summary data-title="Transaction 7: Payment voucher with cheque details"><span class="num"><span>3</span></span><span>Transaction 7: Payment voucher with cheque details</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p12-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s7"><details open><summary data-title="Transaction 1: Purchase voucher (intra-state)"><span class="num"><span>7</span></span><span>Transaction 1: Purchase voucher (intra-state)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F9</code> (<strong>Purchase</strong>), date 03-04-2025, <strong>Accounting Invoice</strong> mode (<code>Ctrl + H</code>). <strong>Supplier invoice no.</strong> <code>KS/101</code>.</li>
+<li><strong>Party A/c name:</strong> Kumar Suppliers. <strong>Ledger:</strong> Purchases, <strong>1,00,000</strong>.</li>
+<li>Tally adds <strong>Input CGST 9,000</strong> and <strong>Input SGST 9,000</strong>. Invoice total <strong>₹1,18,000</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> CGST and SGST (not IGST) because Kumar Suppliers is in Tamil Nadu.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s7" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s8"><details open><summary data-title="Transaction 2: Purchase voucher (inter-state)"><span class="num"><span>8</span></span><span>Transaction 2: Purchase voucher (inter-state)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F9</code>, date 06-04-2025, <strong>Accounting Invoice</strong> mode. <strong>Supplier invoice no.</strong> <code>DS/201</code>.</li>
+<li><strong>Party A/c name:</strong> Delhi Suppliers. <strong>Ledger:</strong> Purchases, <strong>50,000</strong>.</li>
+<li>Tally adds <strong>Input IGST 9,000</strong>. Invoice total <strong>₹59,000</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> IGST of ₹9,000 because Delhi Suppliers is in another state.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s8" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s9"><details open><summary data-title="Transaction 3: Sales voucher (intra-state)"><span class="num"><span>9</span></span><span>Transaction 3: Sales voucher (intra-state)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F8</code> (<strong>Sales</strong>), date 10-04-2025, <strong>Accounting Invoice</strong> mode.</li>
+<li><strong>Party A/c name:</strong> Anand Stores. <strong>Ledger:</strong> Sales, <strong>1,50,000</strong>.</li>
+<li>Tally adds <strong>Output CGST 13,500</strong> and <strong>Output SGST 13,500</strong>. Invoice total <strong>₹1,77,000</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> CGST and SGST of ₹13,500 each.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s9" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s10"><details open><summary data-title="Transaction 4: Sales voucher (inter-state)"><span class="num"><span>10</span></span><span>Transaction 4: Sales voucher (inter-state)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>F8</code>, date 12-04-2025, <strong>Accounting Invoice</strong> mode.</li>
+<li><strong>Party A/c name:</strong> Bangalore Traders. <strong>Ledger:</strong> Sales, <strong>1,00,000</strong>.</li>
+<li>Tally adds <strong>Output IGST 18,000</strong>. Invoice total <strong>₹1,18,000</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> IGST of ₹18,000 because Bangalore Traders is in Karnataka.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s10" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s11"><details open><summary data-title="Transaction 5: Credit Note (return of goods by a customer)"><span class="num"><span>11</span></span><span>Transaction 5: Credit Note (return of goods by a customer)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>Ctrl + F8</code> (<strong>Credit Note</strong>), date 15-04-2025.</li>
+<li><strong>Party A/c name:</strong> Anand Stores. <strong>Ledger:</strong> Sales Return, <strong>10,000</strong>.</li>
+<li>Tally adds <strong>Output CGST 900</strong> and <strong>Output SGST 900</strong>. Total <strong>₹11,800</strong>.</li>
+<li>If Tally asks for the original invoice, enter the sales invoice number and date 10-04-2025, and choose the reason <strong>Sales Return</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Anand Stores reduced to <strong>₹1,65,200 Dr</strong> (1,77,000 - 11,800).
+</div><label class="done-row"><input type="checkbox" data-key="p12-s11" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s12"><details open><summary data-title="Transaction 6: Debit Note (return of goods to a supplier)"><span class="num"><span>12</span></span><span>Transaction 6: Debit Note (return of goods to a supplier)</span></summary>
+<div class="stepbody"><ul>
+<li>Press <code>Ctrl + F9</code> (<strong>Debit Note</strong>), date 18-04-2025.</li>
+<li><strong>Party A/c name:</strong> Delhi Suppliers. <strong>Ledger:</strong> Purchase Return, <strong>5,000</strong>.</li>
+<li>Tally adds <strong>Input IGST 900</strong>. Total <strong>₹5,900</strong>.</li>
+<li>If Tally asks for the original invoice, enter <code>DS/201</code> and date 06-04-2025, and choose the reason <strong>Purchase Return</strong>.</li>
+<li>Accept with <code>Ctrl + A</code>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Delhi Suppliers reduced to <strong>₹53,100 Cr</strong> (59,000 - 5,900).
+</div><label class="done-row"><input type="checkbox" data-key="p12-s12" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s13"><details open><summary data-title="Transaction 7: Payment voucher with cheque details"><span class="num"><span>13</span></span><span>Transaction 7: Payment voucher with cheque details</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>F5</code> (<strong>Payment</strong>), date 20-04-2025.</li>
 <li><strong>Account:</strong> HDFC Bank A/c. <strong>Particulars:</strong> Kumar Suppliers, <strong>1,18,000</strong>.</li>
@@ -174,7 +444,7 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> cheque number 100101 on the voucher.
-</div><label class="done-row"><input type="checkbox" data-key="p12-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s4"><details open><summary data-title="Transaction 8: Payment voucher with cheque details"><span class="num"><span>4</span></span><span>Transaction 8: Payment voucher with cheque details</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p12-s13" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s14"><details open><summary data-title="Transaction 8: Payment voucher with cheque details"><span class="num"><span>14</span></span><span>Transaction 8: Payment voucher with cheque details</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>F5</code>, date 22-04-2025.</li>
 <li><strong>Account:</strong> HDFC Bank A/c. <strong>Particulars:</strong> Delhi Suppliers, <strong>53,100</strong>.</li>
@@ -182,7 +452,7 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> cheque number 100102 on the voucher.
-</div><label class="done-row"><input type="checkbox" data-key="p12-s4" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s5"><details open><summary data-title="Transaction 9: Payment voucher with a different name on the cheque"><span class="num"><span>5</span></span><span>Transaction 9: Payment voucher with a different name on the cheque</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p12-s14" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s15"><details open><summary data-title="Transaction 9: Payment voucher with a different name on the cheque"><span class="num"><span>15</span></span><span>Transaction 9: Payment voucher with a different name on the cheque</span></summary>
 <div class="stepbody"><ul>
 <li>Press <code>F5</code>, date 25-04-2025.</li>
 <li><strong>Account:</strong> HDFC Bank A/c. <strong>Particulars:</strong> Rent, <strong>15,000</strong>.</li>
@@ -191,7 +461,7 @@
 <li>Accept with <code>Ctrl + A</code>.</li>
 </ul>
 <div class="see"><strong>You should see:</strong> cheque number 100103 in favour of <strong>Mr. Subramanian</strong>.
-</div><label class="done-row"><input type="checkbox" data-key="p12-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s6"><details open><summary data-title="Print the cheques"><span class="num"><span>6</span></span><span>Print the cheques</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p12-s15" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s16"><details open><summary data-title="Print the cheques"><span class="num"><span>16</span></span><span>Print the cheques</span></summary>
 <div class="stepbody"><ol type="1">
 <li>Press <code>Alt + G</code>, type <strong>Cheque Printing</strong> and press <code>Enter</code>. Select <strong>HDFC Bank A/c</strong> and set the period 01-04-2025 to 30-04-2025.</li>
 <li>The list shows the payment vouchers with cheque numbers that are not yet printed. Select a cheque (<code>Space</code> marks it) and press <code>Alt + P</code> (<strong>Print</strong>).</li>
@@ -246,7 +516,7 @@
 </table>
 <p>You can also print a cheque directly from the payment voucher by pressing <code>Alt + P</code> while the voucher is open.</p>
 <div class="see"><strong>You should see:</strong> three cheques with the correct payee, date, amount in words and amount.
-</div><label class="done-row"><input type="checkbox" data-key="p12-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s7"><details open><summary data-title="Verify the bank book"><span class="num"><span>7</span></span><span>Verify the bank book</span></summary>
+</div><label class="done-row"><input type="checkbox" data-key="p12-s16" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s17"><details open><summary data-title="Verify the bank book"><span class="num"><span>17</span></span><span>Verify the bank book</span></summary>
 <div class="stepbody"><p>Press <code>Alt + G</code>, type <strong>Bank Book</strong> and press <code>Enter</code>. Select <strong>HDFC Bank A/c</strong>.</p>
 <table>
 <thead>
@@ -291,11 +561,49 @@
 </tbody>
 </table>
 <div class="see"><strong>You should see:</strong> a closing bank balance of <strong>₹3,13,900</strong>.
-</div><label class="done-row"><input type="checkbox" data-key="p12-s7" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 12.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p12-c-0" id="p12-c-0"><label for="p12-c-0">Cheque printing is enabled for HDFC Bank A/c with the cheque book 100101 to 100125.
-</label></li><li><input type="checkbox" data-key="p12-c-1" id="p12-c-1"><label for="p12-c-1">The three payment vouchers carry cheque numbers 100101, 100102 and 100103.
-</label></li><li><input type="checkbox" data-key="p12-c-2" id="p12-c-2"><label for="p12-c-2">The cheque for rent is in favour of Mr. Subramanian.
-</label></li><li><input type="checkbox" data-key="p12-c-3" id="p12-c-3"><label for="p12-c-3">The three cheques print with the correct payee, date, amount in words and amount.
-</label></li><li><input type="checkbox" data-key="p12-c-4" id="p12-c-4"><label for="p12-c-4">The closing bank balance is ₹3,13,900.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s17" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p12-s18"><details open><summary data-title="Check the ledger balances"><span class="num"><span>18</span></span><span>Check the ledger balances</span></summary>
+<div class="stepbody"><p>Press <code>Alt + G</code>, type <strong>Trial Balance</strong> and press <code>Enter</code>. Check these balances:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th style="text-align: right;">Balance (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HDFC Bank A/c</td>
+<td style="text-align: right;">3,13,900 Dr</td>
+</tr>
+<tr class="even">
+<td>Anand Stores</td>
+<td style="text-align: right;">1,65,200 Dr</td>
+</tr>
+<tr class="odd">
+<td>Bangalore Traders</td>
+<td style="text-align: right;">1,18,000 Dr</td>
+</tr>
+<tr class="even">
+<td>Kumar Suppliers</td>
+<td style="text-align: right;">nil</td>
+</tr>
+<tr class="odd">
+<td>Delhi Suppliers</td>
+<td style="text-align: right;">nil</td>
+</tr>
+<tr class="even">
+<td>Rent</td>
+<td style="text-align: right;">15,000 Dr</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the party balances agree with the vouchers passed in transactions 1 to 9.
+</div><label class="done-row"><input type="checkbox" data-key="p12-s18" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 12.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p12-c-0" id="p12-c-0"><label for="p12-c-0">GST is enabled and transactions 1 to 6 are passed with the right taxes.
+</label></li><li><input type="checkbox" data-key="p12-c-1" id="p12-c-1"><label for="p12-c-1">Cheque printing is enabled for HDFC Bank A/c with the cheque book 100101 to 100125.
+</label></li><li><input type="checkbox" data-key="p12-c-2" id="p12-c-2"><label for="p12-c-2">The three payment vouchers carry cheque numbers 100101, 100102 and 100103.
+</label></li><li><input type="checkbox" data-key="p12-c-3" id="p12-c-3"><label for="p12-c-3">The cheque for rent is in favour of Mr. Subramanian.
+</label></li><li><input type="checkbox" data-key="p12-c-4" id="p12-c-4"><label for="p12-c-4">The three cheques print with the correct payee, date, amount in words and amount.
+</label></li><li><input type="checkbox" data-key="p12-c-5" id="p12-c-5"><label for="p12-c-5">The closing bank balance is ₹3,13,900.
 </label></li></ul></div>
 <p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
 <nav class="pager" id="pager" aria-label="Previous and next program"></nav>
