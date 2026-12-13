@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Program 13: Comprehensive Program | Tally Prime Lab</title>
+<meta name="description" content="One case study covering the company, accounts, inventory, GST, banking, interest and reports of Programs 1 to 12.">
+<link rel="stylesheet" href="style.css">
+<script src="programs.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body data-program="13">
+<main>
+<h1>Program 13: Comprehensive Program</h1>
+<p class="lead">One case study covering the company, accounts, inventory, GST, banking, interest and reports of Programs 1 to 12.</p>
+<div class="meta"><span class="chip">Tally Prime</span><span class="chip">All 12 programs</span><span class="chip">About 240 min</span></div>
+<noscript><p class="warning">Menu and progress ticks need JavaScript. <a href="index.html">Back to all programs</a>.</p></noscript>
+<div class="objectives"><strong>After this program you will be able to:</strong><ol><li>Carry out every task of the twelve programs in one continuous case study.</li><li>Create and set up a company with GST, inventory, banking and interest features.</li><li>Pass accounting, inventory and GST vouchers and print cheques.</li><li>Prepare and read the statements of accounts, inventory reports, bank reconciliation, ratio analysis, GST reports and audit trail.</li></ol></div><h2>Case study</h2><p>Mayura Enterprises is a garment business in Chennai. It buys cotton fabric, has it stitched into shirts by a job worker and sells the shirts within Tamil Nadu and to other states. It maintains accounts with inventory under GST, banks with HDFC Bank and pays by cheque. The company details and the thirty transactions of April to June 2025 are given below. Set up the company, pass every transaction through its own voucher and then prepare the reports.</p><details class="case"><summary>Company, opening balances and parties (tap to open)</summary><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Company</td>
+<td>Mayura Enterprises, No. 45, Gandhi Road, T. Nagar, Chennai 600017, Tamil Nadu. Financial year 2025-26. GST regular dealer, GSTIN 33AAAFM1234P1ZE</td>
+</tr>
+<tr class="even">
+<td>Opening balances (01-04-2025)</td>
+<td>Capital A/c ₹5,00,000 Cr; HDFC Bank A/c ₹4,00,000 Dr; Furniture ₹65,000 Dr; stock ₹35,000 (Cotton Fabric 100 Mtr at ₹150 and Finished Shirts 50 Nos at ₹400)</td>
+</tr>
+<tr class="odd">
+<td>Parties</td>
+<td>Textile Hub, Stitch Works, Fashion House (Tamil Nadu); Delhi Fabrics (Delhi); Bangalore Traders (Karnataka)</td>
+</tr>
+<tr class="even">
+<td>Tax</td>
+<td>GST 18% on goods and services (CGST 9% + SGST 9% within the state, IGST 18% between states)</td>
+</tr>
+</tbody>
+</table>
+</details><details class="case"><summary>The 30 transactions (tap to open)</summary><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>01-Apr-2025</td>
+<td>Purchase Order</td>
+<td>PO/001 to Textile Hub for 500 Mtr of Cotton Fabric at ₹150 per metre.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>05-Apr-2025</td>
+<td>Receipt Note</td>
+<td>RN/001: 480 Mtr received from Textile Hub against PO/001.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>07-Apr-2025</td>
+<td>Rejection Out</td>
+<td>10 Mtr found damaged and returned to Textile Hub.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>08-Apr-2025</td>
+<td>Purchase</td>
+<td>Invoice TH/101 for the accepted 470 Mtr: ₹70,500 + CGST ₹6,345 + SGST ₹6,345 = ₹83,190.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>10-Apr-2025</td>
+<td>Sales Order</td>
+<td>SO/001 from Fashion House for 100 Finished Shirts at ₹800.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>12-Apr-2025</td>
+<td>Stock Journal</td>
+<td>100 Mtr of Cotton Fabric moved from Main Warehouse to Production Godown.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>13-Apr-2025</td>
+<td>Material Out</td>
+<td>100 Mtr of Cotton Fabric sent to the job worker Stitch Works.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>14-Apr-2025</td>
+<td>Material In</td>
+<td>100 Finished Shirts received from Stitch Works at ₹400 each.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>14-Apr-2025</td>
+<td>Purchase</td>
+<td>Stitching charges from Stitch Works: ₹25,000 + CGST ₹2,250 + SGST ₹2,250 = ₹29,500.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>15-Apr-2025</td>
+<td>Delivery Note</td>
+<td>DN/001: 100 Finished Shirts delivered to Fashion House against SO/001.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>18-Apr-2025</td>
+<td>Rejection In</td>
+<td>Fashion House returned 2 shirts because of size issues.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>20-Apr-2025</td>
+<td>Sales</td>
+<td>Invoice to Fashion House for 98 shirts at ₹800: ₹78,400 + CGST ₹7,056 + SGST ₹7,056 = ₹92,512 (credit period 15 days).</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>22-Apr-2025</td>
+<td>Sales</td>
+<td>Inter-state sale to Bangalore Traders (Karnataka): 40 shirts at ₹820 = ₹32,800 + IGST ₹5,904 = ₹38,704.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>23-Apr-2025</td>
+<td>Purchase</td>
+<td>Inter-state purchase from Delhi Fabrics (Delhi): 100 Mtr at ₹150 = ₹15,000 + IGST ₹2,700 = ₹17,700.</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>25-Apr-2025</td>
+<td>Credit Note</td>
+<td>Fashion House returned 3 shirts: ₹2,400 + CGST ₹216 + SGST ₹216 = ₹2,832.</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>26-Apr-2025</td>
+<td>Debit Note</td>
+<td>10 Mtr returned to Delhi Fabrics: ₹1,500 + IGST ₹270 = ₹1,770.</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>26-Apr-2025</td>
+<td>Payment</td>
+<td>₹53,190 paid to Textile Hub by cheque no. 100001.</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>28-Apr-2025</td>
+<td>Receipt</td>
+<td>₹49,680 received from Fashion House by cheque no. 458921, deposited in the bank.</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>29-Apr-2025</td>
+<td>Payment</td>
+<td>Rent ₹15,000 paid by cheque no. 100002 in favour of Mr. Subramanian.</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>30-Apr-2025</td>
+<td>Payment</td>
+<td>Bank charges ₹250 debited by the bank, entered from the bank statement.</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>30-Apr-2025</td>
+<td>Physical Stock</td>
+<td>Audit: book stock of Cotton Fabric in Main Warehouse 560 Mtr, actual count 558 Mtr.</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>02-May-2025</td>
+<td>Sales</td>
+<td>Cash sale of 10 shirts at ₹800: ₹8,000 + CGST ₹720 + SGST ₹720 = ₹9,440.</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>05-May-2025</td>
+<td>Contra</td>
+<td>₹5,000 cash deposited into the bank.</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>06-May-2025</td>
+<td>Payment</td>
+<td>Advertisement ₹6,000 paid by cheque no. 100003 in favour of Sun Advertisers.</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>04-Jun-2025</td>
+<td>Receipt</td>
+<td>₹40,000 received from Fashion House (balance of the invoice).</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>07-Jun-2025</td>
+<td>Payment</td>
+<td>₹30,000 paid to Textile Hub by cheque no. 100004 (balance of the invoice).</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>30-Jun-2025</td>
+<td>Journal</td>
+<td>Interest receivable from Fashion House ₹600 (18% p.a.).</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>30-Jun-2025</td>
+<td>Journal</td>
+<td>Interest payable to Textile Hub ₹300 (12% p.a.).</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>30-Jun-2025</td>
+<td>Journal</td>
+<td>Depreciation on furniture at 10% p.a. for 3 months: ₹1,625.</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>30-Jun-2025</td>
+<td>Journal</td>
+<td>Electricity charges of ₹3,500 outstanding.</td>
+</tr>
+</tbody>
+</table>
+</details><h2>Where each program is covered</h2><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Topic</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Company creation</td>
+<td>Part A</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Chart of accounts</td>
+<td>Part B</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Accounting vouchers (Contra, Payment, Receipt, Journal, Sales, Credit Note, Debit Note, Purchase)</td>
+<td>Parts D, E, F, G</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Statements of accounts</td>
+<td>Part H</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Inventory accounting</td>
+<td>Part C</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Inventory vouchers</td>
+<td>Part D</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Inventory reports</td>
+<td>Part I</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Bank reconciliation</td>
+<td>Parts E and J</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Calculation of interest</td>
+<td>Part F</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Ratio analysis, funds flow, cash flow</td>
+<td>Part K</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Enabling GST</td>
+<td>Parts D and L</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Cheque printing</td>
+<td>Parts E and M</td>
+</tr>
+</tbody>
+</table>
+<div class="warning"><strong>Rule.</strong> Pass every transaction only through its own voucher type. Use the Journal voucher only for transactions 27 to 30. Shortcut keys and option names differ slightly between Tally Prime releases; press <code>Alt + G</code> to reach any screen by name.</div><h2>Steps</h2><h2 id="part-1">Part A (Program 1): Company creation</h2><section class="step" id="p13-s1"><details open><summary data-title="Create the company"><span class="num"><span>1</span></span><span>Create the company</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>Alt + K</code> -&gt; <strong>Create</strong> and enter:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Name / Mailing name</strong></td>
+<td>Mayura Enterprises</td>
+</tr>
+<tr class="even">
+<td><strong>Address</strong></td>
+<td>No. 45, Gandhi Road, T. Nagar, Chennai</td>
+</tr>
+<tr class="odd">
+<td><strong>Country / State / Pincode</strong></td>
+<td>India / Tamil Nadu / 600017</td>
+</tr>
+<tr class="even">
+<td><strong>Telephone / Mobile</strong></td>
+<td>98400 12345</td>
+</tr>
+<tr class="odd">
+<td><strong>E-mail</strong></td>
+<td>accounts@mayuraenterprises.in</td>
+</tr>
+<tr class="even">
+<td><strong>Financial year beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="odd">
+<td><strong>Books beginning from</strong></td>
+<td>01-04-2025</td>
+</tr>
+<tr class="even">
+<td><strong>Maintain</strong></td>
+<td>Accounts with Inventory</td>
+</tr>
+<tr class="odd">
+<td><strong>Base currency symbol / formal name</strong></td>
+<td>₹ / INR (decimal places 2, word after decimal <code>paise</code>)</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li>Press <code>Ctrl + A</code> and accept.</li>
+</ol>
+<div class="see"><strong>You should see:</strong> <strong>Mayura Enterprises</strong> in the Gateway title bar.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s1" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s2"><details open><summary data-title="Enable GST, TDS and TCS"><span class="num"><span>2</span></span><span>Enable GST, TDS and TCS</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Press <code>F11</code> (<strong>Features</strong>) -&gt; <strong>Statutory &amp; Taxation</strong>.</li>
+<li>Set <strong>Enable GST</strong> = <strong>Yes</strong> and <strong>Set/alter GST details</strong> = <strong>Yes</strong>. Enter State <strong>Tamil Nadu</strong>, Registration type <strong>Regular</strong>, GSTIN <strong>33AAAFM1234P1ZE</strong>, Applicable from <strong>01-04-2025</strong>.</li>
+<li>Set <strong>Enable TDS</strong> = <strong>Yes</strong> (TAN <code>CHEM12345B</code>) and <strong>Enable TCS</strong> = <strong>Yes</strong> (TAN <code>CHEM12345B</code>). No TDS or TCS transaction arises in this case.</li>
+<li>Press <code>Ctrl + A</code> to save.</li>
+</ol>
+<div class="note">
+<p>The GSTINs in this manual have a valid format and check digit but are sample numbers. If your release rejects one, use a test GSTIN from your instructor.</p>
+</div>
+<div class="see"><strong>You should see:</strong> GST, TDS and TCS shown as enabled.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s2" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s3"><details open><summary data-title="Set the inventory, order and interest features"><span class="num"><span>3</span></span><span>Set the inventory, order and interest features</span></summary>
+<div class="stepbody"><p>Press <code>F11</code> and set <strong>Yes</strong> for: integrate accounts with inventory, use multiple godowns, maintain stock categories, enable purchase and sales order processing, enable job order processing (<strong>Inventory Features</strong>); enable interest calculation (<strong>Accounting Features</strong>). Then press <code>F2</code> and set the period 01-04-2025 to 30-06-2025.</p>
+<div class="note">
+<p>Option names differ slightly between Tally Prime releases. If a menu is missing later, return here.</p>
+</div>
+<div class="see"><strong>You should see:</strong> inventory, godown, order and job-work options available.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s3" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s4"><details open><summary data-title="Alter, shut, select and back up the company"><span class="num"><span>4</span></span><span>Alter, shut, select and back up the company</span></summary>
+<div class="stepbody"><ol type="1">
+<li><code>Alt + K</code> -&gt; <strong>Alter</strong>: change the e-mail to <code>info@mayuraenterprises.in</code> and press <code>Ctrl + A</code>.</li>
+<li><code>Alt + K</code> -&gt; <strong>Create</strong> a company <strong>Demo Traders</strong>, then <code>Alt + F1</code> (<strong>Shut Company</strong>) to close it and <code>F1</code> (<strong>Select Company</strong>) to reopen <strong>Mayura Enterprises</strong>.</li>
+<li><code>Alt + Y</code> (<strong>Data</strong>) -&gt; <strong>Backup</strong> and save a copy.</li>
+</ol>
+<div class="see"><strong>You should see:</strong> Mayura Enterprises open with the new e-mail and a backup saved.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s4" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-2">Part B (Program 2): Chart of accounts</h2><section class="step" id="p13-s5"><details open><summary data-title="Create the groups"><span class="num"><span>5</span></span><span>Create the groups</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Group</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Under</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Marketing Expenses</td>
+<td>Primary</td>
+<td>Nature: Expenses (primary group)</td>
+</tr>
+<tr class="even">
+<td>Staff Costs</td>
+<td>Indirect Expenses</td>
+<td>Sub-group</td>
+</tr>
+<tr class="odd">
+<td>Local Suppliers</td>
+<td>Sundry Creditors</td>
+<td>Sub-group</td>
+</tr>
+<tr class="even">
+<td>Interest Receivable</td>
+<td>Indirect Incomes</td>
+<td>Sub-group</td>
+</tr>
+<tr class="odd">
+<td>Interest Payable</td>
+<td>Indirect Expenses</td>
+<td>Sub-group</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> five groups under their parents.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s5" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s6"><details open><summary data-title="Create the party ledgers and GST ledgers (single ledger)"><span class="num"><span>6</span></span><span>Create the party ledgers and GST ledgers (single ledger)</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Ledger</strong>. For parties set <strong>Maintain balances bill-by-bill</strong> = Yes and <strong>Set/alter GST details</strong> = Yes.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Registration, State, GSTIN</th>
+<th>Credit period</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Textile Hub</td>
+<td>Local Suppliers</td>
+<td>Regular, Tamil Nadu, 33AAAFT6789U1Z3</td>
+<td>30 days</td>
+</tr>
+<tr class="even">
+<td>Stitch Works</td>
+<td>Local Suppliers</td>
+<td>Regular, Tamil Nadu, 33AAAFS7890V1Z6</td>
+<td>30 days</td>
+</tr>
+<tr class="odd">
+<td>Delhi Fabrics</td>
+<td>Sundry Creditors</td>
+<td>Regular, Delhi, 07AAAFD5678T1ZM</td>
+<td>30 days</td>
+</tr>
+<tr class="even">
+<td>Fashion House</td>
+<td>Sundry Debtors</td>
+<td>Regular, Tamil Nadu, 33AAAFF8901W1ZV</td>
+<td>15 days</td>
+</tr>
+<tr class="odd">
+<td>Bangalore Traders</td>
+<td>Sundry Debtors</td>
+<td>Regular, Karnataka, 29AAAFB4567S1ZQ</td>
+<td>15 days</td>
+</tr>
+</tbody>
+</table>
+<p>GST ledgers under <strong>Duties &amp; Taxes</strong> (Type of duty/tax = GST): <strong>Input CGST</strong> and <strong>Output CGST</strong> (Central Tax, 9%), <strong>Input SGST</strong> and <strong>Output SGST</strong> (State Tax, 9%), <strong>Input IGST</strong> and <strong>Output IGST</strong> (Integrated Tax, 18%).</p>
+<div class="see"><strong>You should see:</strong> five party ledgers and six GST ledgers.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s6" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s7"><details open><summary data-title="Create the accounting ledgers with opening balances"><span class="num"><span>7</span></span><span>Create the accounting ledgers with opening balances</span></summary>
+<div class="stepbody"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ledger</th>
+<th>Under</th>
+<th>Opening balance / GST</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital A/c</td>
+<td>Capital Account</td>
+<td>5,00,000 Cr</td>
+</tr>
+<tr class="even">
+<td>HDFC Bank A/c</td>
+<td>Bank Accounts</td>
+<td>4,00,000 Dr</td>
+</tr>
+<tr class="odd">
+<td>Furniture</td>
+<td>Fixed Assets</td>
+<td>65,000 Dr</td>
+</tr>
+<tr class="even">
+<td>Cash</td>
+<td>Cash-in-Hand</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Purchases, Purchase Return</td>
+<td>Purchase Accounts</td>
+<td>Inventory values affected = Yes; GST taxable 18% (HSN 5208)</td>
+</tr>
+<tr class="even">
+<td>Sales, Sales Return</td>
+<td>Sales Accounts</td>
+<td>Inventory values affected = Yes; GST taxable 18% (HSN 6205)</td>
+</tr>
+<tr class="odd">
+<td>Job Work Charges</td>
+<td>Direct Expenses</td>
+<td>GST applicable, services, taxable 18% (SAC 9988)</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the opening balances of the ledgers (stock will be added in Part C).
+</div><label class="done-row"><input type="checkbox" data-key="p13-s7" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s8"><details open><summary data-title="Create several ledgers at once (multiple ledgers)"><span class="num"><span>8</span></span><span>Create several ledgers at once (multiple ledgers)</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Chart of Accounts</strong> -&gt; <strong>Ledgers</strong> -&gt; <code>Alt + H</code> (<strong>Multi-Masters</strong>) -&gt; <strong>Multi Create</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Under</th>
+<th>Ledger names</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Indirect Expenses</td>
+<td>Rent; Electricity Charges; Depreciation; Bank Charges; Conveyance; Telephone Charges</td>
+</tr>
+<tr class="even">
+<td>Marketing Expenses</td>
+<td>Advertisement</td>
+</tr>
+<tr class="odd">
+<td>Staff Costs</td>
+<td>Salary</td>
+</tr>
+<tr class="even">
+<td>Current Liabilities</td>
+<td>Outstanding Expenses</td>
+</tr>
+<tr class="odd">
+<td>Interest Receivable</td>
+<td>Interest from Customers</td>
+</tr>
+<tr class="even">
+<td>Interest Payable</td>
+<td>Interest to Suppliers</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> all these ledgers under their groups.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s8" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s9"><details open><summary data-title="Alter and delete ledgers and groups"><span class="num"><span>9</span></span><span>Alter and delete ledgers and groups</span></summary>
+<div class="stepbody"><ol type="1">
+<li><strong>Alter</strong> the ledger <em>Conveyance</em> to <code>Travelling Expenses</code>.</li>
+<li><strong>Alter</strong> <em>Advertisement</em>: move it under <em>Indirect Expenses</em>, save, then move it back under <em>Marketing Expenses</em>.</li>
+<li><strong>Alter</strong> the group <em>Local Suppliers</em> to <code>Trade Creditors - Local</code>. The ledgers under it move with it.</li>
+<li><strong>Delete</strong> the ledger <em>Telephone Charges</em> (open it in alter mode and press <code>Alt + D</code>).</li>
+</ol>
+<div class="see"><strong>You should see:</strong> <em>Telephone Charges</em> removed; Textile Hub and Stitch Works still under the renamed group.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s9" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-3">Part C (Program 5): Inventory masters</h2><section class="step" id="p13-s10"><details open><summary data-title="Create the units, stock groups, categories and godowns"><span class="num"><span>10</span></span><span>Create the units, stock groups, categories and godowns</span></summary>
+<div class="stepbody"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Master</th>
+<th>Navigation</th>
+<th>Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Units</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Unit</strong></td>
+<td>Mtr (Metres), Nos (Numbers), both simple</td>
+</tr>
+<tr class="even">
+<td><strong>Stock groups</strong> (multiple)</td>
+<td><code>Alt + G</code> -&gt; <strong>Chart of Inventory</strong> -&gt; <strong>Stock Groups</strong> -&gt; <code>Alt + H</code> -&gt; <strong>Multi Create</strong></td>
+<td>Raw Material; Finished Goods (under Primary)</td>
+</tr>
+<tr class="odd">
+<td><strong>Stock categories</strong> (multiple)</td>
+<td><code>Alt + G</code> -&gt; <strong>Chart of Inventory</strong> -&gt; <strong>Stock Categories</strong> -&gt; <code>Alt + H</code> -&gt; <strong>Multi Create</strong></td>
+<td>Fabrics; Garments (under Primary)</td>
+</tr>
+<tr class="even">
+<td><strong>Godowns</strong></td>
+<td><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Godown</strong></td>
+<td>Main Warehouse; Production Godown (under Primary)</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> two units, two stock groups, two categories and two godowns.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s10" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s11"><details open><summary data-title="Create the stock items with opening balances"><span class="num"><span>11</span></span><span>Create the stock items with opening balances</span></summary>
+<div class="stepbody"><p><code>Alt + G</code> -&gt; <strong>Create Master</strong> -&gt; <strong>Stock Item</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stock item</th>
+<th>Group</th>
+<th>Category</th>
+<th>Unit</th>
+<th style="text-align: right;">Opening qty</th>
+<th style="text-align: right;">Rate (₹)</th>
+<th>Godown</th>
+<th style="text-align: right;">Value (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cotton Fabric</td>
+<td>Raw Material</td>
+<td>Fabrics</td>
+<td>Mtr</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">150</td>
+<td>Main Warehouse</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+<tr class="even">
+<td>Finished Shirts</td>
+<td>Finished Goods</td>
+<td>Garments</td>
+<td>Nos</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">400</td>
+<td>Main Warehouse</td>
+<td style="text-align: right;">20,000</td>
+</tr>
+<tr class="odd">
+<td><strong>Total opening stock</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+<td style="text-align: right;"><strong>35,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>For both items set GST applicable with taxable 18%.</p>
+<div class="see"><strong>You should see:</strong> opening stock of <strong>₹35,000</strong>; open the Trial Balance and check that <strong>Difference in opening balances</strong> is nil (capital 5,00,000 = bank 4,00,000 + furniture 65,000 + stock 35,000).
+</div><label class="done-row"><input type="checkbox" data-key="p13-s11" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-4">Part D (Programs 6, 3 and 11): Inventory vouchers, accounting vouchers and GST supplies</h2><section class="step" id="p13-s12"><details open><summary data-title="Transactions 1 to 3: Purchase Order, Receipt Note and Rejection Out"><span class="num"><span>12</span></span><span>Transactions 1 to 3: Purchase Order, Receipt Note and Rejection Out</span></summary>
+<div class="stepbody"><p>Use <code>Alt + G</code> -&gt; <strong>Create Voucher</strong> and pick the voucher by name (or the shortcut).</p>
+<ul>
+<li><strong>Purchase Order</strong> (<code>Ctrl + F4</code>), 01-04-2025, order <code>PO/001</code>: Textile Hub, Cotton Fabric <strong>500 Mtr</strong> at ₹150, Main Warehouse.</li>
+<li><strong>Receipt Note</strong> (<code>Alt + F9</code>), 05-04-2025, <code>RN/001</code>: Textile Hub, order <code>PO/001</code>, Cotton Fabric <strong>480 Mtr</strong> at ₹150, Main Warehouse.</li>
+<li><strong>Rejection Out</strong> (<code>Ctrl + F7</code>), 07-04-2025: Textile Hub, tracking <code>RN/001</code>, Cotton Fabric <strong>10 Mtr</strong>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Cotton Fabric at 570 Mtr (100 + 480 - 10) and the order balance at 20 Mtr.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s12" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s13"><details open><summary data-title="Transaction 4: Purchase voucher (intra-state) against the receipt note"><span class="num"><span>13</span></span><span>Transaction 4: Purchase voucher (intra-state) against the receipt note</span></summary>
+<div class="stepbody"><ul>
+<li><code>F9</code> (<strong>Purchase</strong>), 08-04-2025, <strong>Item Invoice</strong> mode. Supplier invoice no. <code>TH/101</code>. Party: Textile Hub. Ledger: Purchases. Tracking <code>RN/001</code>.</li>
+<li>Item: Cotton Fabric <strong>470 Mtr</strong> at ₹150 = ₹70,500. Tally adds <strong>Input CGST 6,345</strong> and <strong>Input SGST 6,345</strong>. Total <strong>₹83,190</strong>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> CGST and SGST (same state), total ₹83,190.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s13" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s14"><details open><summary data-title="Transactions 5 to 8: Sales Order, Stock Journal, Material Out and Material In"><span class="num"><span>14</span></span><span>Transactions 5 to 8: Sales Order, Stock Journal, Material Out and Material In</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Sales Order</strong> (<code>Ctrl + F5</code>), 10-04-2025, <code>SO/001</code>: Fashion House, Finished Shirts <strong>100 Nos</strong> at ₹800.</li>
+<li><strong>Stock Journal</strong> (<code>Alt + F7</code>), 12-04-2025: source Main Warehouse and destination Production Godown, Cotton Fabric <strong>100 Mtr</strong> at ₹150.</li>
+<li><strong>Material Out</strong> (<code>F10</code> -&gt; Other Vouchers), 13-04-2025: party Stitch Works, source Production Godown, Cotton Fabric <strong>100 Mtr</strong>.</li>
+<li><strong>Material In</strong> (<code>F10</code>), 14-04-2025: party Stitch Works, Finished Shirts <strong>100 Nos</strong> at <strong>₹400</strong>, Main Warehouse.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Production Godown fabric at nil and 150 shirts in Main Warehouse (50 + 100).
+</div><label class="done-row"><input type="checkbox" data-key="p13-s14" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s15"><details open><summary data-title="Transaction 9: Purchase voucher for job work charges"><span class="num"><span>15</span></span><span>Transaction 9: Purchase voucher for job work charges</span></summary>
+<div class="stepbody"><ul>
+<li><code>F9</code>, 14-04-2025, <strong>Accounting Invoice</strong> mode. Party: Stitch Works. Ledger: Job Work Charges <strong>25,000</strong>.</li>
+<li>Tally adds <strong>Input CGST 2,250</strong> and <strong>Input SGST 2,250</strong>. Total <strong>₹29,500</strong>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Stitch Works payable ₹29,500.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s15" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s16"><details open><summary data-title="Transactions 10 to 12: Delivery Note, Rejection In and Sales voucher"><span class="num"><span>16</span></span><span>Transactions 10 to 12: Delivery Note, Rejection In and Sales voucher</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Delivery Note</strong> (<code>Alt + F8</code>), 15-04-2025, <code>DN/001</code>: Fashion House, order <code>SO/001</code>, Finished Shirts <strong>100 Nos</strong> at ₹800, Main Warehouse.</li>
+<li><strong>Rejection In</strong> (<code>Ctrl + F6</code>), 18-04-2025: Fashion House, tracking <code>DN/001</code>, <strong>2 Nos</strong>.</li>
+<li><strong>Sales</strong> (<code>F8</code>), 20-04-2025, <strong>Item Invoice</strong> mode. Party: Fashion House, ledger Sales, tracking <code>DN/001</code>. Finished Shirts <strong>98 Nos</strong> at ₹800 = ₹78,400. Tally adds <strong>Output CGST 7,056</strong> and <strong>Output SGST 7,056</strong>. Total <strong>₹92,512</strong>. Bill allocation: New Ref, credit period 15 days (due 05-05-2025).</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Fashion House with ₹92,512 receivable.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s16" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s17"><details open><summary data-title="Transactions 13 and 14: inter-state sale and inter-state purchase"><span class="num"><span>17</span></span><span>Transactions 13 and 14: inter-state sale and inter-state purchase</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Sales</strong> (<code>F8</code>), 22-04-2025: Bangalore Traders, Finished Shirts <strong>40 Nos</strong> at ₹820 = ₹32,800. Tally adds <strong>Output IGST 5,904</strong>. Total <strong>₹38,704</strong>.</li>
+<li><strong>Purchase</strong> (<code>F9</code>), 23-04-2025, invoice <code>DF/201</code>: Delhi Fabrics, Cotton Fabric <strong>100 Mtr</strong> at ₹150 = ₹15,000. Tally adds <strong>Input IGST 2,700</strong>. Total <strong>₹17,700</strong>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> IGST (not CGST and SGST) on both, because the parties are in other states.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s17" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s18"><details open><summary data-title="Transactions 15 and 16: Credit Note and Debit Note (return of goods)"><span class="num"><span>18</span></span><span>Transactions 15 and 16: Credit Note and Debit Note (return of goods)</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Credit Note</strong> (<code>Ctrl + F8</code>), 25-04-2025: Fashion House, Sales Return, Finished Shirts <strong>3 Nos</strong> at ₹800 = ₹2,400. Tax <strong>CGST 216 + SGST 216</strong>. Total <strong>₹2,832</strong>. Against the sales invoice of 20-04-2025; reason: Sales Return.</li>
+<li><strong>Debit Note</strong> (<code>Ctrl + F9</code>), 26-04-2025: Delhi Fabrics, Purchase Return, Cotton Fabric <strong>10 Mtr</strong> at ₹150 = ₹1,500. Tax <strong>IGST 270</strong>. Total <strong>₹1,770</strong>. Against invoice <code>DF/201</code>; reason: Purchase Return.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Fashion House ₹89,680 Dr and Delhi Fabrics ₹15,930 Cr.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s18" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s19"><details open><summary data-title="Transaction 21: Physical Stock voucher"><span class="num"><span>19</span></span><span>Transaction 21: Physical Stock voucher</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Physical Stock</strong> (<code>Alt + F10</code>), 30-04-2025, godown Main Warehouse: Cotton Fabric book quantity <strong>560 Mtr</strong> (shown by Tally), physical quantity <strong>558 Mtr</strong>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Cotton Fabric closing at 558 Mtr (a shortage of 2 Mtr).
+</div><label class="done-row"><input type="checkbox" data-key="p13-s19" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s20"><details open><summary data-title="Transaction 22: Sales voucher (cash sale)"><span class="num"><span>20</span></span><span>Transaction 22: Sales voucher (cash sale)</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Sales</strong> (<code>F8</code>), 02-05-2025, <strong>Item Invoice</strong> mode: party <strong>Cash</strong>, Finished Shirts <strong>10 Nos</strong> at ₹800 = ₹8,000. Tally adds <strong>Output CGST 720</strong> and <strong>Output SGST 720</strong>. Total <strong>₹9,440</strong>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Cash of ₹9,440.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s20" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-5">Part E (Programs 3, 8 and 12): Banking vouchers and cheque details</h2><section class="step" id="p13-s21"><details open><summary data-title="Enable cheque printing for the bank ledger"><span class="num"><span>21</span></span><span>Enable cheque printing for the bank ledger</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Alter the ledger <strong>HDFC Bank A/c</strong>. Set <strong>Enable cheque printing</strong> = <strong>Yes</strong> and <strong>Set/alter cheque printing configuration</strong> = <strong>Yes</strong>.</li>
+<li>Enter the cheque format (the HDFC format if listed, otherwise the default), date format <strong>DD-MM-YYYY</strong>, <strong>Print amount in words</strong> = Yes, <strong>Account payee crossing</strong> = Yes.</li>
+<li>Enter the cheque book <code>HDFC-1</code>: from <strong>100001</strong> to <strong>100025</strong>. Press <code>Ctrl + A</code>.</li>
+</ol>
+<div class="see"><strong>You should see:</strong> cheque printing enabled for HDFC Bank A/c.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s21" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s22"><details open><summary data-title="Transactions 17 to 20, 23 and 24: Payment, Receipt and Contra vouchers"><span class="num"><span>22</span></span><span>Transactions 17 to 20, 23 and 24: Payment, Receipt and Contra vouchers</span></summary>
+<div class="stepbody"><p>In each cheque voucher set <strong>Transaction type</strong> = Cheque, enter the <strong>Instrument no.</strong> and the <strong>Favouring</strong> name.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Date</th>
+<th>Voucher</th>
+<th>Account</th>
+<th>Particulars</th>
+<th>Cheque no.</th>
+<th style="text-align: right;">Amount (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>17</td>
+<td>26-04-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Textile Hub (agst <code>TH/101</code>)</td>
+<td>100001</td>
+<td style="text-align: right;">53,190</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>28-04-2025</td>
+<td>Receipt (<code>F6</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Fashion House (agst the invoice)</td>
+<td>458921</td>
+<td style="text-align: right;">49,680</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>29-04-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Rent (favouring <strong>Mr. Subramanian</strong>)</td>
+<td>100002</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>30-04-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Bank Charges</td>
+<td>-</td>
+<td style="text-align: right;">250</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>05-05-2025</td>
+<td>Contra (<code>F4</code>)</td>
+<td>Dr HDFC Bank A/c, Cr Cash</td>
+<td></td>
+<td>-</td>
+<td style="text-align: right;">5,000</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>06-05-2025</td>
+<td>Payment (<code>F5</code>)</td>
+<td>HDFC Bank A/c</td>
+<td>Advertisement (favouring <strong>Sun Advertisers</strong>)</td>
+<td>100003</td>
+<td style="text-align: right;">6,000</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> bank balance of ₹3,86,240 after transaction 23 and ₹3,80,240 after transaction 24.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s22" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s23"><details open><summary data-title="Transactions 25 and 26: late receipt and late payment"><span class="num"><span>23</span></span><span>Transactions 25 and 26: late receipt and late payment</span></summary>
+<div class="stepbody"><ul>
+<li><strong>Receipt</strong> (<code>F6</code>), 04-06-2025: HDFC Bank A/c, Fashion House (agst the invoice), <strong>40,000</strong>.</li>
+<li><strong>Payment</strong> (<code>F5</code>), 07-06-2025: HDFC Bank A/c, Textile Hub (agst <code>TH/101</code>), <strong>30,000</strong>, cheque <strong>100004</strong>.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Fashion House and Textile Hub bills fully settled (both settled after the due dates).
+</div><label class="done-row"><input type="checkbox" data-key="p13-s23" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-6">Part F (Program 9): Interest calculation</h2><section class="step" id="p13-s24"><details open><summary data-title="Set the interest parameters and view the interest"><span class="num"><span>24</span></span><span>Set the interest parameters and view the interest</span></summary>
+<div class="stepbody"><ol type="1">
+<li>Alter <strong>Fashion House</strong>: <strong>Activate interest calculation</strong> = Yes; parameters: rate <strong>18%</strong>, style <strong>30-day month</strong>, balances <strong>debit balances</strong>, applied on <strong>past due date</strong>.</li>
+<li>Alter <strong>Textile Hub</strong>: rate <strong>12%</strong>, style <strong>30-day month</strong>, balances <strong>credit balances</strong>, applied on <strong>past due date</strong>.</li>
+<li><code>Alt + G</code> -&gt; <strong>Interest Calculation</strong>, select each party and set the period 01-04-2025 to 30-06-2025.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Party</th>
+<th style="text-align: right;">Overdue balance</th>
+<th>Overdue period</th>
+<th style="text-align: right;">Interest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fashion House</td>
+<td style="text-align: right;">92,512 - 2,832 - 49,680 = <strong>40,000</strong> (due 05-05-2025, paid 04-06-2025)</td>
+<td>30 days = 1 month</td>
+<td style="text-align: right;">40,000 x 18% x 1/12 = <strong>₹600</strong> (receivable)</td>
+</tr>
+<tr class="even">
+<td>Textile Hub</td>
+<td style="text-align: right;">83,190 - 53,190 = <strong>30,000</strong> (due 08-05-2025, paid 07-06-2025)</td>
+<td>30 days = 1 month</td>
+<td style="text-align: right;">30,000 x 12% x 1/12 = <strong>₹300</strong> (payable)</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> interest receivable of about <strong>₹600</strong> and interest payable of about <strong>₹300</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s24" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s25"><details open><summary data-title="Transactions 27 and 28: book the interest through Journal vouchers"><span class="num"><span>25</span></span><span>Transactions 27 and 28: book the interest through Journal vouchers</span></summary>
+<div class="stepbody"><p><code>F7</code> (<strong>Journal</strong>), 30-06-2025:</p>
+<ul>
+<li><strong>Dr</strong> Fashion House 600; <strong>Cr</strong> Interest from Customers 600.</li>
+<li><strong>Dr</strong> Interest to Suppliers 300; <strong>Cr</strong> Textile Hub 300.</li>
+</ul>
+<div class="see"><strong>You should see:</strong> Fashion House ₹600 Dr and Textile Hub ₹300 Cr.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s25" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-7">Part G (Program 3): Journal adjustments</h2><section class="step" id="p13-s26"><details open><summary data-title="Transactions 29 and 30: depreciation and outstanding expense"><span class="num"><span>26</span></span><span>Transactions 29 and 30: depreciation and outstanding expense</span></summary>
+<div class="stepbody"><p><code>F7</code> (<strong>Journal</strong>), 30-06-2025:</p>
+<ul>
+<li><strong>Dr</strong> Depreciation 1,625; <strong>Cr</strong> Furniture 1,625 (65,000 x 10% x 3/12).</li>
+<li><strong>Dr</strong> Electricity Charges 3,500; <strong>Cr</strong> Outstanding Expenses 3,500.</li>
+</ul>
+<p>Then try to delete the ledger <strong>Rent</strong>. Tally refuses because vouchers are posted to it.</p>
+<div class="see"><strong>You should see:</strong> Furniture at ₹63,375 and the delete of <em>Rent</em> refused.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s26" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-8">Part H (Program 4): Statements of accounts</h2><section class="step" id="p13-s27"><details open><summary data-title="Trial Balance, Profit &amp; Loss Account and Balance Sheet"><span class="num"><span>27</span></span><span>Trial Balance, Profit & Loss Account and Balance Sheet</span></summary>
+<div class="stepbody"><p>Set the period 01-04-2025 to 30-06-2025. Open each report with <code>Alt + G</code>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Report</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Trial Balance</strong></td>
+<td>Debit total equals credit total; Cash 4,440 Dr; HDFC Bank 3,90,240 Dr</td>
+</tr>
+<tr class="even">
+<td><strong>Trading Account</strong></td>
+<td>Net sales ₹1,16,800 (sales 1,19,200 - returns 2,400); opening stock 35,000; net purchases 84,000; job work 25,000; closing stock 85,700; <strong>Gross Profit ₹58,500</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Profit &amp; Loss A/c</strong></td>
+<td>Interest received 600; expenses: rent 15,000, advertisement 6,000, bank charges 250, electricity 3,500, depreciation 1,625, interest paid 300 (₹26,675); <strong>Net Profit ₹32,425</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Balance Sheet</strong></td>
+<td>Total <strong>₹5,83,059</strong> on both sides</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Liabilities</th>
+<th style="text-align: right;">₹</th>
+<th>Assets</th>
+<th style="text-align: right;">₹</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital 5,00,000 + net profit 32,425</td>
+<td style="text-align: right;">5,32,425</td>
+<td>Furniture (65,000 - 1,625)</td>
+<td style="text-align: right;">63,375</td>
+</tr>
+<tr class="even">
+<td>Delhi Fabrics</td>
+<td style="text-align: right;">15,930</td>
+<td>Closing stock</td>
+<td style="text-align: right;">85,700</td>
+</tr>
+<tr class="odd">
+<td>Stitch Works</td>
+<td style="text-align: right;">29,500</td>
+<td>Bangalore Traders</td>
+<td style="text-align: right;">38,704</td>
+</tr>
+<tr class="even">
+<td>Textile Hub</td>
+<td style="text-align: right;">300</td>
+<td>Fashion House</td>
+<td style="text-align: right;">600</td>
+</tr>
+<tr class="odd">
+<td>Outstanding expenses</td>
+<td style="text-align: right;">3,500</td>
+<td>Cash</td>
+<td style="text-align: right;">4,440</td>
+</tr>
+<tr class="even">
+<td>GST payable (21,024 - 19,620)</td>
+<td style="text-align: right;">1,404</td>
+<td>HDFC Bank</td>
+<td style="text-align: right;">3,90,240</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>5,83,059</strong></td>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>5,83,059</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> a net profit of <strong>₹32,425</strong> and a Balance Sheet total of <strong>₹5,83,059</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s27" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s28"><details open><summary data-title="Sales Register, Purchase Register, Cash Book, Bank Book and ledgers"><span class="num"><span>28</span></span><span>Sales Register, Purchase Register, Cash Book, Bank Book and ledgers</span></summary>
+<div class="stepbody"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Report (<code>Alt + G</code>)</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sales Register</strong></td>
+<td>Fashion House 92,512 (20-04); Bangalore Traders 38,704 (22-04); Cash 9,440 (02-05); <strong>total ₹1,40,656</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Purchase Register</strong></td>
+<td>Textile Hub 83,190 (08-04); Stitch Works 29,500 (14-04); Delhi Fabrics 17,700 (23-04); <strong>total ₹1,30,390</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Cash Book</strong></td>
+<td>Receipt 9,440 (02-05); Contra payment 5,000 (05-05); <strong>closing ₹4,440</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Bank Book (HDFC)</strong></td>
+<td>Opening 4,00,000; receipts 49,680 + 5,000 + 40,000; payments 53,190 + 15,000 + 250 + 6,000 + 30,000; <strong>closing ₹3,90,240</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Ledgers</strong></td>
+<td>Fashion House closes at ₹600 Dr (interest only); Bangalore Traders ₹38,704 Dr; Delhi Fabrics ₹15,930 Cr; Stitch Works ₹29,500 Cr; Textile Hub ₹300 Cr</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> the registers, books and ledgers agree with these totals.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s28" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-9">Part I (Program 7): Inventory reports</h2><section class="step" id="p13-s29"><details open><summary data-title="Stock Summary, Stock Group Summary and Stock Item"><span class="num"><span>29</span></span><span>Stock Summary, Stock Group Summary and Stock Item</span></summary>
+<div class="stepbody"><p>Set the period 01-04-2025 to 30-06-2025.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Report (<code>Alt + G</code>)</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Stock Summary</strong></td>
+<td>Cotton Fabric: opening 100, inwards 580, outwards 122, <strong>closing 558 Mtr at ₹150 = ₹83,700</strong>. Finished Shirts: opening 50, inwards 105, outwards 150, <strong>closing 5 Nos at ₹400 = ₹2,000</strong>. Total <strong>₹85,700</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Stock Group Summary</strong></td>
+<td>Raw Material 558 Mtr ₹83,700; Finished Goods 5 Nos ₹2,000</td>
+</tr>
+<tr class="odd">
+<td><strong>Stock Item</strong> (Cotton Fabric)</td>
+<td>Voucher list: receipt note 480, rejection out 10, stock journal 100 (transfer), material out 100, purchase 100, debit note 10, physical stock 2; closing 558 Mtr. By godown: Main Warehouse 558 Mtr, Production Godown nil</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> a closing stock value of ₹85,700 in the Stock Summary, equal to the closing stock in the Balance Sheet.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s29" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s30"><details open><summary data-title="MIS report and Stock Transfer Register"><span class="num"><span>30</span></span><span>MIS report and Stock Transfer Register</span></summary>
+<div class="stepbody"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Report (<code>Alt + G</code>)</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Movement Analysis</strong> (MIS)</td>
+<td>Finished Shirts, April: sold 138 Nos (98 + 40) and returned 3 Nos by credit note; May: sold 10 Nos. Cotton Fabric, April: received 580 Mtr, sent out 122 Mtr (rejection 10, job work 100, debit note 10, physical stock 2)</td>
+</tr>
+<tr class="even">
+<td><strong>Stock Journal Register</strong> (Stock Transfer Register)</td>
+<td>12-04-2025: Cotton Fabric 100 Mtr, Main Warehouse to Production Godown, value ₹15,000</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> one transfer voucher of ₹15,000 and the monthly movement of shirts and fabric.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s30" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-10">Part J (Program 8): Bank reconciliation</h2><section class="step" id="p13-s31"><details open><summary data-title="Reconcile the bank account as on 30-04-2025"><span class="num"><span>31</span></span><span>Reconcile the bank account as on 30-04-2025</span></summary>
+<div class="stepbody"><ol type="1">
+<li><code>Alt + G</code> -&gt; <strong>Bank Reconciliation</strong>, select <strong>HDFC Bank A/c</strong> and set the period 01-04-2025 to 30-04-2025.</li>
+<li>Enter the <strong>Bank Date</strong> for the entries that appear in the bank statement:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Statement date</th>
+<th>Particulars</th>
+<th style="text-align: right;">Withdrawal (₹)</th>
+<th style="text-align: right;">Deposit (₹)</th>
+<th style="text-align: right;">Balance (₹)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01-04-2025</td>
+<td>Opening balance</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4,00,000</td>
+</tr>
+<tr class="even">
+<td>28-04-2025</td>
+<td>Cheque 100001</td>
+<td style="text-align: right;">53,190</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">3,46,810</td>
+</tr>
+<tr class="odd">
+<td>30-04-2025</td>
+<td>Cheque deposit 458921</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">49,680</td>
+<td style="text-align: right;">3,96,490</td>
+</tr>
+<tr class="even">
+<td>30-04-2025</td>
+<td>Bank charges</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">3,96,240</td>
+</tr>
+</tbody>
+</table>
+<p>Cheque <strong>100002</strong> (rent, ₹15,000) is not yet presented, so leave its bank date blank. Press <code>Ctrl + A</code>.</p>
+<ol start="3" type="1">
+<li>View the reconciled and unreconciled lists (<code>Ctrl + H</code>) and the <strong>Reconciliation Summary</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Particulars</th>
+<th style="text-align: right;">₹</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Balance as per company books</td>
+<td style="text-align: right;">3,81,240</td>
+</tr>
+<tr class="even">
+<td>Add: cheque issued but not presented (100002)</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+<tr class="odd">
+<td><strong>Balance as per bank</strong></td>
+<td style="text-align: right;"><strong>3,96,240</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> a balance as per bank of <strong>₹3,96,240</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s31" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-11">Part K (Program 10): Ratio analysis, funds flow and cash flow</h2><section class="step" id="p13-s32"><details open><summary data-title="View the Ratio Analysis, Funds Flow and Cash Flow"><span class="num"><span>32</span></span><span>View the Ratio Analysis, Funds Flow and Cash Flow</span></summary>
+<div class="stepbody"><p>Set the period 01-04-2025 to 30-06-2025 and open each report with <code>Alt + G</code> (<strong>Ratio Analysis</strong>, <strong>Funds Flow</strong>, <strong>Cash Flow</strong>).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ratio</th>
+<th>Working</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Current assets</td>
+<td>stock 85,700 + debtors 39,304 + cash 4,440 + bank 3,90,240</td>
+<td>5,19,684</td>
+</tr>
+<tr class="even">
+<td>Current liabilities</td>
+<td>creditors 45,730 + outstanding 3,500 + GST 1,404</td>
+<td>50,634</td>
+</tr>
+<tr class="odd">
+<td>Current ratio</td>
+<td>5,19,684 / 50,634</td>
+<td><strong>10.26 : 1</strong></td>
+</tr>
+<tr class="even">
+<td>Quick ratio</td>
+<td>(5,19,684 - 85,700) / 50,634</td>
+<td><strong>8.57 : 1</strong></td>
+</tr>
+<tr class="odd">
+<td>Gross profit ratio</td>
+<td>58,500 / 1,16,800 x 100</td>
+<td><strong>50.09%</strong></td>
+</tr>
+<tr class="even">
+<td>Net profit ratio</td>
+<td>32,425 / 1,16,800 x 100</td>
+<td><strong>27.76%</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Funds from operations</th>
+<th style="text-align: right;">₹</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Net profit</td>
+<td style="text-align: right;">32,425</td>
+</tr>
+<tr class="even">
+<td>Add: depreciation (non-cash)</td>
+<td style="text-align: right;">1,625</td>
+</tr>
+<tr class="odd">
+<td><strong>Funds from operations</strong></td>
+<td style="text-align: right;"><strong>34,050</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Cash flow</th>
+<th style="text-align: right;">₹</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Opening cash and bank</td>
+<td style="text-align: right;">4,00,000</td>
+</tr>
+<tr class="even">
+<td>Inflows: cash sale 9,440 + receipts 49,680 + 40,000</td>
+<td style="text-align: right;">99,120</td>
+</tr>
+<tr class="odd">
+<td>Outflows: 53,190 + 15,000 + 250 + 6,000 + 30,000</td>
+<td style="text-align: right;">(1,04,440)</td>
+</tr>
+<tr class="even">
+<td><strong>Closing cash and bank</strong> (4,440 + 3,90,240)</td>
+<td style="text-align: right;"><strong>3,94,680</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<p>The Contra voucher of ₹5,000 only moves cash to the bank, so it is not an inflow or an outflow. Tally groups items by its own rules, so a ratio on screen can differ slightly from the textbook working.</p>
+</div>
+<div class="see"><strong>You should see:</strong> a current ratio of about 10.26 and a closing cash and bank of <strong>₹3,94,680</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s32" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-12">Part L (Program 11): GST reports and audit trail</h2><section class="step" id="p13-s33"><details open><summary data-title="View the GST reports"><span class="num"><span>33</span></span><span>View the GST reports</span></summary>
+<div class="stepbody"><p>Press <code>Alt + G</code>, type <strong>GSTR-1</strong> (and then <strong>GSTR-3B</strong>), or use <strong>Display More Reports -&gt; Statutory Reports -&gt; GST</strong>. Period 01-04-2025 to 30-06-2025.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th style="text-align: right;">Taxable value (₹)</th>
+<th style="text-align: right;">CGST</th>
+<th style="text-align: right;">SGST</th>
+<th style="text-align: right;">IGST</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Outward supplies (net of credit note)</td>
+<td style="text-align: right;">1,16,800</td>
+<td style="text-align: right;">7,560</td>
+<td style="text-align: right;">7,560</td>
+<td style="text-align: right;">5,904</td>
+</tr>
+<tr class="even">
+<td>Input tax credit (net of debit note)</td>
+<td style="text-align: right;">1,09,000</td>
+<td style="text-align: right;">8,595</td>
+<td style="text-align: right;">8,595</td>
+<td style="text-align: right;">2,430</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Total output tax</strong> = 7,560 + 7,560 + 5,904 = <strong>₹21,024</strong>.</li>
+<li><strong>Total input tax credit</strong> = 8,595 + 8,595 + 2,430 = <strong>₹19,620</strong>.</li>
+<li><strong>Net GST payable</strong> = <strong>₹1,404</strong> (the IGST left after the IGST credit is set off against the excess CGST and SGST credit).</li>
+</ul>
+<p>In GSTR-1, press <code>Enter</code> on <strong>B2B Invoices</strong> and <strong>Credit/Debit Notes</strong> to see the vouchers: Fashion House and Bangalore Traders invoices, the credit note, and the debit note of Delhi Fabrics.</p>
+<div class="see"><strong>You should see:</strong> a net GST payable of <strong>₹1,404</strong>.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s33" data-collapse> Mark this step as done</label></div></details></section><section class="step" id="p13-s34"><details open><summary data-title="Audit trail (Edit Log)"><span class="num"><span>34</span></span><span>Audit trail (Edit Log)</span></summary>
+<div class="stepbody"><ol type="1">
+<li><code>Alt + K</code> -&gt; <strong>Alter</strong>, press <code>F12</code>, enable <strong>Set Edit Log Applicability</strong> and set <strong>Enable Edit Log</strong> = <strong>Yes</strong>. Save.</li>
+<li>Open the sales voucher of 22-04-2025 (Bangalore Traders) and add the narration <code>Audit check</code>. Do not change any amount. Save.</li>
+<li>Open the voucher again and press <code>Alt + E</code> (<strong>Edit Log</strong>).</li>
+</ol>
+<div class="see"><strong>You should see:</strong> two versions of the voucher with the narration as the only difference.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s34" data-collapse> Mark this step as done</label></div></details></section><h2 id="part-13">Part M (Program 12): Cheque printing</h2><section class="step" id="p13-s35"><details open><summary data-title="Print the cheques"><span class="num"><span>35</span></span><span>Print the cheques</span></summary>
+<div class="stepbody"><ol type="1">
+<li><code>Alt + G</code> -&gt; <strong>Cheque Printing</strong>, select <strong>HDFC Bank A/c</strong> and set the period 01-04-2025 to 30-06-2025.</li>
+<li>Select each cheque (<code>Space</code>) and press <code>Alt + P</code> to print (or print to PDF).</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cheque no.</th>
+<th>Date</th>
+<th>Pay</th>
+<th>Amount in words</th>
+<th style="text-align: right;">Amount (₹)</th>
+<th>Crossing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100001</td>
+<td>26-04-2025</td>
+<td>Textile Hub</td>
+<td>Rupees Fifty Three Thousand One Hundred Ninety Only</td>
+<td style="text-align: right;">53,190.00</td>
+<td>A/c Payee</td>
+</tr>
+<tr class="even">
+<td>100002</td>
+<td>29-04-2025</td>
+<td>Mr. Subramanian</td>
+<td>Rupees Fifteen Thousand Only</td>
+<td style="text-align: right;">15,000.00</td>
+<td>A/c Payee</td>
+</tr>
+<tr class="odd">
+<td>100003</td>
+<td>06-05-2025</td>
+<td>Sun Advertisers</td>
+<td>Rupees Six Thousand Only</td>
+<td style="text-align: right;">6,000.00</td>
+<td>A/c Payee</td>
+</tr>
+<tr class="even">
+<td>100004</td>
+<td>07-06-2025</td>
+<td>Textile Hub</td>
+<td>Rupees Thirty Thousand Only</td>
+<td style="text-align: right;">30,000.00</td>
+<td>A/c Payee</td>
+</tr>
+</tbody>
+</table>
+<div class="see"><strong>You should see:</strong> four cheques with the correct payee, date, amount in words and amount.
+</div><label class="done-row"><input type="checkbox" data-key="p13-s35" data-collapse> Mark this step as done</label></div></details></section><div class="checkpoint"><strong>Checkpoint 13.</strong> Tick each item before moving on.<ul class="checklist"><li><input type="checkbox" data-key="p13-c-0" id="p13-c-0"><label for="p13-c-0">The company is created with GST, TDS and TCS enabled and the groups and ledgers are created and altered.
+</label></li><li><input type="checkbox" data-key="p13-c-1" id="p13-c-1"><label for="p13-c-1">Inventory masters are created and all 30 transactions are passed through their own vouchers.
+</label></li><li><input type="checkbox" data-key="p13-c-2" id="p13-c-2"><label for="p13-c-2">The Balance Sheet totals ₹5,83,059 and the net profit is ₹32,425.
+</label></li><li><input type="checkbox" data-key="p13-c-3" id="p13-c-3"><label for="p13-c-3">Closing stock is ₹85,700 (558 Mtr of fabric and 5 shirts).
+</label></li><li><input type="checkbox" data-key="p13-c-4" id="p13-c-4"><label for="p13-c-4">The bank reconciliation shows a balance as per bank of ₹3,96,240.
+</label></li><li><input type="checkbox" data-key="p13-c-5" id="p13-c-5"><label for="p13-c-5">Interest is ₹600 receivable and ₹300 payable; net GST payable is ₹1,404.
+</label></li><li><input type="checkbox" data-key="p13-c-6" id="p13-c-6"><label for="p13-c-6">The four cheques are printed.
+</label></li></ul></div>
+<p><button class="iconbtn" id="resetProgress" style="width:auto;font-size:.9rem;padding:0 .9rem">Reset ticks on this page</button></p>
+<nav class="pager" id="pager" aria-label="Previous and next program"></nav>
+</main>
+<footer>Tally Prime practical manual</footer>
+</body>
+</html>
