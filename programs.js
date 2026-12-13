@@ -28,5 +28,7 @@ window.PROGRAMS = [
   { n: 11, ready: true,  file: "program-11.html", minutes: 75, title: "Enabling GST",
     desc: "Intra-state and inter-state supply, returns, GST reports and audit trail." },
   { n: 12, ready: true,  file: "program-12.html", minutes: 45, title: "Cheque Printing",
-    desc: "Cheque details, cheque book and printing." }
+    desc: "Cheque details, cheque book and printing." },
+  { n: 13, ready: true,  file: "program-13.html", minutes: 240, title: "Comprehensive Program",
+    desc: "One case study covering all twelve programs." }
 ];
